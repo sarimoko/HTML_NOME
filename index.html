@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="stage">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOME — Precision Polyrhythm Metronome & RPG Practice Logbook</title>
+  <meta name="description" content="Master your pocket. Own your time. Offline polyrhythm metronome, lesson builder, and RPG-style practice logbook for iOS, iPadOS, and macOS." />
+  <meta property="og:title" content="NOME — Master Your Pocket. Own Your Time." />
+  <meta property="og:description" content="Pro-grade rhythm tools simple enough for anyone learning to play music. Pay once, own forever." />
+  <meta property="og:image" content="https://nome.sarimoko.com/assets/AppIcon.png" />
+  <meta property="og:url" content="https://nome.sarimoko.com" />
+  <meta name="theme-color" content="#08090B" />
+
+  <!-- Favicon & Apple Touch Icon -->
+  <link rel="icon" type="image/png" href="./assets/AppIcon.png" />
+  <link rel="apple-touch-icon" href="./assets/AppIcon.png" />
+
+  <style>
+    /* =========================================
+       9 STUDIO & STAGE THEMES (CSS VARIABLES)
+       ========================================= */
+    :root, [data-theme="stage"] {
+      --bg: #08090B;
+      --surface: #121419;
+      --surface-2: #1A1D24;
+      --border: #272B36;
+      --text: #F4F5F7;
+      --muted: #949BA8;
+      --accent: #FF5500;
+      --accent-2: #00E5FF;
+      --accent-text: #FFFFFF;
+      --promo-bg: linear-gradient(90deg, #FF5500, #FF2A5F);
+    }
+    [data-theme="studio"] {
+      --bg: #F4F4F6;
+      --surface: #FFFFFF;
+      --surface-2: #EAECEF;
+      --border: #D5D8E0;
+      --text: #14161A;
+      --muted: #5A606E;
+      --accent: #E04800;
+      --accent-2: #0077CC;
+      --accent-text: #FFFFFF;
+    }
+    [data-theme="synthwave"] {
+      --bg: #120822;
+      --surface: #1D0E36;
+      --surface-2: #29144D;
+      --border: #462282;
+      --text: #FFF0FC;
+      --muted: #B89AD9;
+      --accent: #FF2A85;
+      --accent-2: #00F0FF;
+      --accent-text: #FFFFFF;
+    }
+    [data-theme="808"] {
+      --bg: #171615;
+      --surface: #232120;
+      --surface-2: #2E2B29;
+      --border: #44403C;
+      --text: #F5F2EB;
+      --muted: #A8A29E;
+      --accent: #FF5E1A;
+      --accent-2: #FACC15;
+      --accent-text: #171615;
+    }
+    [data-theme="tweed"] {
+      --bg: #261E14;
+      --surface: #33281B;
+      --surface-2: #423423;
+      --border: #5E4B33;
+      --text: #FAF3E3;
+      --muted: #CBBBA0;
+      --accent: #D97706;
+      --accent-2: #84CC16;
+      --accent-text: #1A140D;
+    }
+    [data-theme="phosphor"] {
+      --bg: #040D06;
+      --surface: #091A0D;
+      --surface-2: #0F2915;
+      --border: #1B4D27;
+      --text: #39FF14;
+      --muted: #22990C;
+      --accent: #39FF14;
+      --accent-2: #A3FF8F;
+      --accent-text: #040D06;
+    }
+    [data-theme="cute"] {
+      --bg: #FFF5F8;
+      --surface: #FFFFFF;
+      --surface-2: #FFE8F0;
+      --border: #FBCFE8;
+      --text: #4A1D34;
+      --muted: #9D5C7C;
+      --accent: #EC4899;
+      --accent-2: #8B5CF6;
+      --accent-text: #FFFFFF;
+    }
+    [data-theme="cloudy"] {
+      --bg: #EBF2F7;
+      --surface: #F8FBFD;
+      --surface-2: #DCE7F0;
+      --border: #C2D4E3;
+      --text: #1E293B;
+      --muted: #64748B;
+      --accent: #0284C7;
+      --accent-2: #38BDF8;
+      --accent-text: #FFFFFF;
+    }
+    [data-theme="universal"] {
+      --bg: #0F1115;
+      --surface: #181B22;
+      --surface-2: #222630;
+      --border: #343A48;
+      --text: #FFFFFF;
+      --muted: #B0B7C3;
+      --accent: #E69F00;
+      --accent-2: #56B4E9;
+      --accent-text: #0F1115;
+    }
+
+    /* =========================================
+       RESET & BASE STYLES
+       ========================================= */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .mono { font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    /* =========================================
+       PROMO BANNER
+       ========================================= */
+    .promo-bar {
+      background: var(--promo-bg);
+      color: #FFFFFF;
+      text-align: center;
+      padding: 9px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .promo-bar.hidden { display: none; }
+    .promo-bar span {
+      background: rgba(0, 0, 0, 0.25);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-right: 8px;
+    }
+
+    /* =========================================
+       NAVIGATION & APP ICON
+       ========================================= */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.08em;
+    }
+    .app-icon-wrap {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+      flex-shrink: 0;
+    }
+    .app-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .app-icon-fallback {
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--accent-text);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--accent);
+      color: var(--accent-text) !important;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.9; }
+
+    /* =========================================
+       HERO SECTION (CLEAN & STREAMLINED)
+       ========================================= */
+    .hero {
+      padding: 56px 0 64px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 3.85rem);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    .hero p.lead {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    /* Clean Inline Price Strip */
+    .price-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .price-tag {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .price-now {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+    .price-was {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .price-was.hidden { display: none; }
+    .sale-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .price-switch-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .price-switch-link:hover { color: var(--text); }
+
+    /* Store Buttons */
+    .store-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--text);
+      color: var(--bg);
+      padding: 12px 20px;
+      border-radius: 13px;
+      font-weight: 600;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      border: 1px solid transparent;
+    }
+    .store-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+    .store-btn.secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .store-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+    .store-btn-text {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      line-height: 1.15;
+    }
+    .store-btn-text small {
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.75;
+    }
+    .store-btn-text strong {
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .trust-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* =========================================
+       INTERACTIVE RHYTHM GNOME MASCOT CARD
+       ========================================= */
+    .gnome-stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+    .stage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .xp-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .gnome-arena {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 16px 14px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .gnome-svg {
+      width: 156px;
+      height: 156px;
+      margin: 0 auto;
+      display: block;
+      transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: bottom center;
+    }
+    .gnome-svg.bob {
+      transform: translateY(-6px) scaleY(1.03) scaleX(0.98);
+    }
+    #gnome-arm {
+      transform-origin: 122px 108px;
+      transition: transform 0.1s ease-out;
+    }
+    #gnome-arm.tap {
+      transform: rotate(-28deg);
+    }
+    .speech-bubble {
+      display: inline-block;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-top: 8px;
+    }
+    /* Polyrhythm Beat Dots */
+    .rhythm-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .rhythm-row {
+      display: flex;
+      align-items: center;
+      background: var(--surface-2);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .rhythm-row span { width: 48px; text-align: left; }
+    .dots {
+      display: flex;
+      flex: 1;
+      justify-content: space-around;
+    }
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: transform 0.08s ease, background-color 0.08s ease;
+    }
+    .dot.active-1 {
+      background: var(--accent);
+      transform: scale(1.25);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    .dot.active-2 {
+      background: var(--accent-2);
+      transform: scale(1.25);
+      box-shadow: 0 0 10px var(--accent-2);
+    }
+
+    /* Mini Gnome Hat & Beard Color Customizer */
+    .gnome-customizer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .swatch-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .swatch:hover { transform: scale(1.18); }
+
+    /* =========================================
+       CENTERED, MOBILE-WRAPPING THEME BAR
+       ========================================= */
+    .theme-section {
+      padding: 36px 20px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      text-align: center;
+    }
+    .theme-section h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .theme-section p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .theme-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .theme-btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+    .theme-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    /* =========================================
+       4 CORE FEATURE PILLARS
+       ========================================= */
+    .features {
+      padding: 80px 0 64px;
+    }
+    .section-title {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 48px;
+    }
+    .section-title h2 {
+      font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .section-title p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    .card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .card p.card-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-top: 4px;
+    }
+    .card li {
+      padding-left: 18px;
+      position: relative;
+    }
+    .card li::before {
+      content: "•";
+      color: var(--accent);
+      font-weight: 900;
+      position: absolute;
+      left: 0;
+    }
+
+    /* "Playing Music" Philosophy Banner */
+    .philosophy-banner {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      text-align: center;
+      max-width: 860px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .philosophy-banner h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .philosophy-banner p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* =========================================
+       EXPANSIVE SCREENSHOT SHOWCASE SECTION
+       ========================================= */
+    .showcase-section {
+      padding: 72px 0 88px;
+      border-top: 1px solid var(--border);
+    }
+    .showcase-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+
+    /* Common Screen Slot & Placeholder */
+    .screen-slot {
+      position: relative;
+      width: 100%;
+      background: var(--bg);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .screen-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      position: relative;
+      z-index: 2;
+    }
+    .screen-placeholder {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background: radial-gradient(circle at center, var(--surface-2) 0%, var(--bg) 100%);
+      color: var(--muted);
+      font-size: 0.88rem;
+      gap: 8px;
+    }
+    .screen-placeholder strong {
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .screen-placeholder code {
+      color: var(--accent);
+      font-size: 0.8rem;
+      background: var(--surface);
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    /* Full-Width macOS Showcase Window */
+    .mac-showcase-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .frame-mac {
+      background: #1B1D23;
+      border: 1px solid #353945;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+    }
+    .mac-titlebar {
+      height: 32px;
+      background: #252830;
+      border-bottom: 1px solid #353945;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .mac-dot { width: 11px; height: 11px; border-radius: 50%; }
+    .mac-dot.red { background: #FF5F56; }
+    .mac-dot.yellow { background: #FFBD2E; }
+    .mac-dot.green { background: #27C93F; }
+    .mac-title {
+      margin-left: 10px;
+      font-size: 0.76rem;
+      color: #9CA3AF;
+      font-weight: 600;
+    }
+    .frame-mac .screen-slot {
+      aspect-ratio: 16 / 10;
+    }
+
+    /* Side-by-Side iPad + iPhone Row */
+    .mobile-showcase-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 0.75fr;
+      gap: 36px;
+      align-items: end;
+      max-width: 980px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .frame-ipad {
+      background: #121316;
+      border: 12px solid #1E2026;
+      outline: 1px solid #383C47;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .frame-ipad .screen-slot {
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+    }
+
+    .frame-iphone {
+      background: #121316;
+      border: 10px solid #1E2026;
+      outline: 1px solid #383C47;
+      border-radius: 38px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+    .dynamic-island {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 68px;
+      height: 18px;
+      background: #000000;
+      border-radius: 999px;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .frame-iphone .screen-slot {
+      aspect-ratio: 9 / 19.5;
+      border-radius: 28px;
+    }
+
+    .device-caption {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* =========================================
+       BOTTOM CTA & FOOTER
+       ========================================= */
+    .cta-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 52px 28px;
+      text-align: center;
+      margin-bottom: 80px;
+    }
+    .cta-box h2 {
+      font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .cta-box p {
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 24px;
+      font-size: 1.02rem;
+    }
+    .cta-box .price-strip,
+    .cta-box .store-buttons {
+      justify-content: center;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+    .footer-links { display: flex; gap: 22px; }
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 36px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .mobile-showcase-grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+      .frame-iphone {
+        max-width: 310px;
+        margin: 0 auto;
+      }
+    }
+    @media (max-width: 600px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .store-btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HOLIDAY PROMO BANNER -->
+  <div class="promo-bar" id="promo-banner">
+    <span>Holiday Launch Sale</span> $4.99 (Reg. $7.99) through New Year's! Pay once, own forever.
+  </div>
+
+  <!-- NAVIGATION -->
+  <header>
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <div class="app-icon-wrap">
+          <img src="./assets/AppIcon.png" alt="NOME App Icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span class="app-icon-fallback mono" style="display:none;">N</span>
+        </div>
+        <span>NOME</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#themes">Themes</a>
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="/help/">User Guide</a>
+        <a href="#download" class="nav-cta">Get NOME</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="container hero">
+      <div>
+        <div class="eyebrow mono">iOS • iPadOS • macOS</div>
+        <h1>Master your pocket.<br>Own your time.</h1>
+        <p class="lead">
+          Precision polyrhythm metronome, customizable lesson builder, and RPG practice Logbook—built for pros, yet simple and playful enough for anyone learning to play music.
+        </p>
+
+        <!-- CLEAN INLINE PRICE DISPLAY -->
+        <div class="price-strip">
+          <div class="price-tag">
+            <span class="price-now mono" data-price-now>$4.99</span>
+            <span class="price-was mono" data-price-was>$7.99</span>
+          </div>
+          <span class="sale-pill" data-sale-pill>Holiday Sale • One-Time Purchase</span>
+          <button type="button" class="price-switch-link" id="toggle-sale-btn">View regular price ($7.99)</button>
+        </div>
+
+        <!-- STORE DOWNLOAD BUTTONS -->
+        <div class="store-buttons" id="download">
+          <a href="https://apps.apple.com/app/idYOUR_IOS_APP_ID" class="store-btn" id="ios-link">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.96 1.07.08 2.16-.53 2.83-1.34z"/></svg>
+            <div class="store-btn-text">
+              <small>Download on the</small>
+              <strong>App Store (iOS &amp; iPad)</strong>
+            </div>
+          </a>
+
+          <a href="https://apps.apple.com/app/idYOUR_MAC_APP_ID" class="store-btn secondary" id="mac-link">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-6v2h2a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h2v-2H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2v9h14V7H5z"/></svg>
+            <div class="store-btn-text">
+              <small>Download on the</small>
+              <strong>Mac App Store</strong>
+            </div>
+          </a>
+        </div>
+
+        <div class="trust-badges">
+          <span>✓ 100% Offline</span>
+          <span>✓ No Subscriptions</span>
+          <span>✓ Zero Tracking</span>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE RHYTHM GNOME MASCOT CARD -->
+      <div class="gnome-stage" aria-label="Interactive Rhythm Gnome Avatar">
+        <div class="stage-header mono">
+          <span>TITLE: GROOVE KEEPER</span>
+          <span class="xp-pill">LVL 14 • +320 XP</span>
+        </div>
+
+        <div class="gnome-arena">
+          <!-- Animated Vector NOME Mascot with Customizable Hat & Beard -->
+          <svg class="gnome-svg" id="gnome-mascot" viewBox="0 0 180 180" aria-label="NOME Rhythm Gnome">
+            <!-- Shadow -->
+            <ellipse cx="90" cy="166" rx="46" ry="8" fill="rgba(0,0,0,0.35)" />
+            <!-- Boots -->
+            <rect x="64" y="146" width="20" height="16" rx="7" fill="#2A2421" />
+            <rect x="96" y="146" width="20" height="16" rx="7" fill="#2A2421" />
+            <!-- Tunic / Body -->
+            <path d="M56 105 C56 90, 124 90, 124 105 L128 148 L52 148 Z" fill="#2B3340" />
+            <!-- Belt -->
+            <rect x="54" y="128" width="72" height="9" rx="3" fill="#181B20" />
+            <rect x="83" y="126" width="14" height="13" rx="3" fill="#FACC15" />
+            <!-- Beard (Customizable) -->
+            <path id="gnome-beard" d="M54 84 C50 116, 72 138, 90 140 C108 138, 130 116, 126 84 Z" fill="#F4F5F7" />
+            <!-- Face / Nose -->
+            <circle cx="90" cy="84" r="10" fill="#F6C39B" />
+            <!-- Pointy Hat (Customizable) -->
+            <path id="gnome-hat" d="M46 78 C58 72, 122 72, 134 78 L96 14 C92 8, 88 8, 84 14 Z" fill="#FF5500" />
+            <!-- Hat Brim Highlight -->
+            <path d="M48 77 Q90 69 132 77" stroke="rgba(255,255,255,0.28)" stroke-width="3" fill="none" stroke-linecap="round" />
+            <!-- Conducting Arm + Wooden Metronome Baton -->
+            <g id="gnome-arm">
+              <path d="M122 108 L146 92" stroke="#2B3340" stroke-width="11" stroke-linecap="round" />
+              <circle cx="147" cy="91" r="6" fill="#F6C39B" />
+              <line x1="147" y1="91" x2="164" y2="62" stroke="#E5B567" stroke-width="4" stroke-linecap="round" />
+              <circle cx="164" cy="62" r="3.5" fill="#FFFFFF" />
+            </g>
+          </svg>
+
+          <div class="speech-bubble mono" id="gnome-callout">"Lock into the 4:3 pocket!"</div>
+        </div>
+
+        <!-- Live 4:3 Polyrhythm Pulse -->
+        <div class="rhythm-bars mono">
+          <div class="rhythm-row">
+            <span>4 BEAT</span>
+            <div class="dots" id="layer-a">
+              <div class="dot"></div>
+              <div class="dot"></div>
+              <div class="dot"></div>
+              <div class="dot"></div>
+            </div>
+          </div>
+          <div class="rhythm-row">
+            <span>3 BEAT</span>
+            <div class="dots" id="layer-b">
+              <div class="dot"></div>
+              <div class="dot"></div>
+              <div class="dot"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Hat & Beard Color Unlock Preview -->
+        <div class="gnome-customizer">
+          <div class="swatch-group">
+            <span>Hat:</span>
+            <button type="button" class="swatch" style="background:#FF5500;" data-hat="#FF5500" aria-label="Orange Hat"></button>
+            <button type="button" class="swatch" style="background:#00E5FF;" data-hat="#00E5FF" aria-label="Cyan Hat"></button>
+            <button type="button" class="swatch" style="background:#EC4899;" data-hat="#EC4899" aria-label="Pink Hat"></button>
+            <button type="button" class="swatch" style="background:#84CC16;" data-hat="#84CC16" aria-label="Lime Hat"></button>
+          </div>
+          <div class="swatch-group">
+            <span>Beard:</span>
+            <button type="button" class="swatch" style="background:#F4F5F7;" data-beard="#F4F5F7" aria-label="Classic White Beard"></button>
+            <button type="button" class="swatch" style="background:#D97706;" data-beard="#D97706" aria-label="Amber Beard"></button>
+            <button type="button" class="swatch" style="background:#38BDF8;" data-beard="#38BDF8" aria-label="Frost Beard"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENTERED, MOBILE-WRAPPING 9-THEME BAR -->
+    <section class="theme-section" id="themes">
+      <div class="container">
+        <h2>9 Custom Studio &amp; Stage Themes</h2>
+        <p>Tap any palette below to preview NOME's zero-glare stage and studio themes live.</p>
+        <div class="theme-pills" role="group" aria-label="Theme Switcher">
+          <button type="button" class="theme-btn active" data-set-theme="stage">Stage (OLED Dark)</button>
+          <button type="button" class="theme-btn" data-set-theme="studio">Studio</button>
+          <button type="button" class="theme-btn" data-set-theme="synthwave">Synthwave</button>
+          <button type="button" class="theme-btn" data-set-theme="808">808 Classic</button>
+          <button type="button" class="theme-btn" data-set-theme="tweed">Tweed</button>
+          <button type="button" class="theme-btn" data-set-theme="phosphor">Phosphor</button>
+          <button type="button" class="theme-btn" data-set-theme="cute">Cute</button>
+          <button type="button" class="theme-btn" data-set-theme="cloudy">Cloudy</button>
+          <button type="button" class="theme-btn" data-set-theme="universal">Universal (Okabe-Ito)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL FEATURES (4 CORE PILLARS + "PLAYING MUSIC" PHILOSOPHY) -->
+    <section class="container features" id="features">
+      <div class="section-title">
+        <h2>Pro-grade precision. Pure musical play.</h2>
+        <p>Deep enough for touring session players and music educators—clear and welcoming enough for beginners building their very first groove.</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- 1. Advanced Metronome -->
+        <article class="card">
+          <span class="card-tag mono">01 / Advanced Metronome</span>
+          <h3>Tempo Ramping, Dynamic Muting &amp; Presets</h3>
+          <p class="card-desc">Train rock-solid internal timing instead of relying on a crutch click.</p>
+          <ul>
+            <li><strong>Practice Tools:</strong> Built-in gradual <strong>Tempo Ramp</strong> plus <strong>Static &amp; Dynamic Bar Muting</strong> to test your pocket across silent bars.</li>
+            <li><strong>Factory Presets:</strong> Jump straight into common practice setups, odd meters, and warm-up routines out of the box.</li>
+            <li><strong>Shareable User Presets:</strong> Customize, save, and share your own presets with bandmates or students via <code class="mono">.nome</code> files.</li>
+          </ul>
+        </article>
+
+        <!-- 2. Polyrhythm Engine -->
+        <article class="card">
+          <span class="card-tag mono">02 / Polyrhythm Engine</span>
+          <h3>Custom Voices, Panning &amp; Layered Grooves</h3>
+          <p class="card-desc">Hear and feel complex cross-rhythms with crystal-clear separation.</p>
+          <ul>
+            <li><strong>Full Mix Control:</strong> Customize individual layer <strong>sounds, volume, and stereo pan</strong> so every pulse sits cleanly in your headphones or monitors.</li>
+            <li><strong>Visual Subdivision Accents:</strong> High-contrast beat indicators built for zero-glare stage and studio focus.</li>
+            <li><strong>Factory &amp; User Presets:</strong> Load classic polyrhythm templates or save and share your custom polyrhythmic grooves.</li>
+          </ul>
+        </article>
+
+        <!-- 3. Lessons & Builder -->
+        <article class="card">
+          <span class="card-tag mono">03 / Lessons &amp; Builder</span>
+          <h3>Prebuilt Guides &amp; Custom Lesson Plan Builder</h3>
+          <p class="card-desc">Structured practice routines for self-learners, private teachers, and classrooms.</p>
+          <ul>
+            <li><strong>Prebuilt Guides:</strong> Step-by-step routines for common time-signature changes, odd-meter transitions, and speed-building tempo ladders.</li>
+            <li><strong>Lesson Plan Builder:</strong> Chain grooves, target BPM goals, and instructions into custom multi-step lesson plans.</li>
+            <li><strong>Effortless Sharing:</strong> Share complete lesson plans with students or friends—plus export verified Practice Reports.</li>
+          </ul>
+        </article>
+
+        <!-- 4. RPG Logbook & Analytics -->
+        <article class="card">
+          <span class="card-tag mono">04 / RPG Logbook &amp; Analytics</span>
+          <h3>Auto-Tracked Sessions, Charts &amp; NOME Avatars</h3>
+          <p class="card-desc">Turn daily consistency into an RPG adventure you can actually see.</p>
+          <ul>
+            <li><strong>Automatic Session Entries:</strong> Tracks real active-audio practice time as individual log entries with <strong>graphical charts &amp; analytics</strong>.</li>
+            <li><strong>Customizable NOME Avatars:</strong> Choose your NOME's <strong>hat &amp; beard colors</strong>, earn experience titles, and unlock rare NOME colors through achievements.</li>
+            <li><strong>Shareable Profile &amp; Flex Cards:</strong> Show off your streaks, BPM Personal Records, and unlocked NOME avatar with friends.</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- "PLAYING MUSIC" CALLOUT -->
+      <div class="philosophy-banner">
+        <h3>There’s a reason why they call it “playing music” ^_^</h3>
+        <p>
+          Metronomes shouldn’t feel like sterile lab equipment. NOME pairs sample-accurate audio engineering with colorful visual feedback, friendly guides, and an RPG gnome companion that keeps rhythm intuitive for kids and rewarding for seasoned pros.
+        </p>
+      </div>
+    </section>
+
+    <!-- EXPANSIVE SCREENSHOT SHOWCASE BELOW -->
+    <section class="container showcase-section" id="screenshots">
+      <div class="section-title">
+        <h2>See NOME in action across every screen.</h2>
+        <p>Full-featured native apps for macOS, iPadOS, and iPhone—with portable <code class="mono">.nome</code> presets, lesson plans, and profiles that AirDrop anywhere.</p>
+      </div>
+
+      <div class="showcase-stack">
+        <!-- 1. Large macOS Window Frame -->
+        <div class="mac-showcase-wrap">
+          <div class="frame-mac">
+            <div class="mac-titlebar">
+              <span class="mac-dot red"></span>
+              <span class="mac-dot yellow"></span>
+              <span class="mac-dot green"></span>
+              <span class="mac-title mono">NOME — macOS Studio &amp; Lesson Workstation</span>
+            </div>
+            <div class="screen-slot">
+              <img src="./assets/screenshot-mac.png" alt="NOME on macOS" onerror="this.style.display='none';" />
+              <div class="screen-placeholder">
+                <strong>macOS Screenshot Mask (16:10)</strong>
+                <span>Drop your Mac screenshot at:</span>
+                <code>assets/screenshot-mac.png</code>
+              </div>
+            </div>
+          </div>
+          <div class="device-caption">macOS — Polyrhythm Mixer, Lesson Plan Builder &amp; Analytics</div>
+        </div>
+
+        <!-- 2. Spacious Side-by-Side iPadOS + iPhone Showcase -->
+        <div class="mobile-showcase-grid">
+          <!-- iPadOS Frame -->
+          <div>
+            <div class="frame-ipad">
+              <div class="screen-slot">
+                <img src="./assets/screenshot-ipad.png" alt="NOME on iPadOS" onerror="this.style.display='none';" />
+                <div class="screen-placeholder">
+                  <strong>iPadOS Screenshot Mask (4:3)</strong>
+                  <span>Drop your iPad screenshot at:</span>
+                  <code>assets/screenshot-ipad.png</code>
+                </div>
+              </div>
+            </div>
+            <div class="device-caption">iPadOS — Music Stand View &amp; Interactive Guides</div>
+          </div>
+
+          <!-- iPhone Frame -->
+          <div>
+            <div class="frame-iphone">
+              <div class="dynamic-island"></div>
+              <div class="screen-slot">
+                <img src="./assets/screenshot-iphone.png" alt="NOME on iPhone" onerror="this.style.display='none';" />
+                <div class="screen-placeholder">
+                  <strong>iPhone Screenshot Mask</strong>
+                  <span>Drop your iPhone screenshot at:</span>
+                  <code>assets/screenshot-iphone.png</code>
+                </div>
+              </div>
+            </div>
+            <div class="device-caption">iPhone — Pocket Metronome &amp; RPG Logbook</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <section class="container">
+      <div class="cta-box">
+        <h2>Pay once, own forever.</h2>
+        <p>No accounts, no tracking, no subscriptions. Start leveling up your internal clock today.</p>
+
+        <div class="price-strip">
+          <div class="price-tag">
+            <span class="price-now mono" data-price-now>$4.99</span>
+            <span class="price-was mono" data-price-was>$7.99</span>
+          </div>
+          <span class="sale-pill" data-sale-pill>Holiday Sale • One-Time Purchase</span>
+        </div>
+
+        <div class="store-buttons">
+          <a href="https://apps.apple.com/app/idYOUR_IOS_APP_ID" class="store-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.96 1.07.08 2.16-.53 2.83-1.34z"/></svg>
+            <div class="store-btn-text">
+              <small>Download on the</small>
+              <strong>App Store (iOS &amp; iPad)</strong>
+            </div>
+          </a>
+          <a href="https://apps.apple.com/app/idYOUR_MAC_APP_ID" class="store-btn secondary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-6v2h2a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h2v-2H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2v9h14V7H5z"/></svg>
+            <div class="store-btn-text">
+              <small>Download on the</small>
+              <strong>Mac App Store</strong>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div>Crafted by <strong>Sarimoko</strong> • nome.sarimoko.com</div>
+      <div class="footer-links">
+        <a href="/help/">Help &amp; Documentation</a>
+        <a href="/help/#privacy">Privacy (Zero Tracking)</a>
+        <a href="mailto:support@sarimoko.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Live 9-Theme Switcher
+    const themeButtons = document.querySelectorAll('[data-set-theme]');
+    themeButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const theme = btn.getAttribute('data-set-theme');
+        document.documentElement.setAttribute('data-theme', theme);
+        themeButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // 2. Clean Sale vs Regular Price Toggle ($4.99 vs $7.99)
+    let isSaleActive = new URLSearchParams(window.location.search).get('sale') !== 'off';
+    const toggleBtn = document.getElementById('toggle-sale-btn');
+    const promoBanner = document.getElementById('promo-banner');
+
+    function updatePricingUI() {
+      document.querySelectorAll('[data-price-now]').forEach(el => {
+        el.textContent = isSaleActive ? '$4.99' : '$7.99';
+      });
+      document.querySelectorAll('[data-price-was]').forEach(el => {
+        el.classList.toggle('hidden', !isSaleActive);
+      });
+      document.querySelectorAll('[data-sale-pill]').forEach(el => {
+        el.textContent = isSaleActive ? 'Holiday Sale • One-Time Purchase' : 'One-Time Purchase';
+      });
+      if (toggleBtn) {
+        toggleBtn.textContent = isSaleActive ? 'View regular price ($7.99)' : 'View holiday sale ($4.99)';
+      }
+      if (promoBanner) {
+        promoBanner.classList.toggle('hidden', !isSaleActive);
+      }
+    }
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        isSaleActive = !isSaleActive;
+        updatePricingUI();
+      });
+    }
+    updatePricingUI();
+
+    // 3. Gnome Mascot Hat & Beard Color Swatches
+    const gnomeHat = document.getElementById('gnome-hat');
+    const gnomeBeard = document.getElementById('gnome-beard');
+    document.querySelectorAll('[data-hat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        gnomeHat.setAttribute('fill', btn.getAttribute('data-hat'));
+      });
+    });
+    document.querySelectorAll('[data-beard]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        gnomeBeard.setAttribute('fill', btn.getAttribute('data-beard'));
+      });
+    });
+
+    // 4. Rhythm Gnome Conducting + 4:3 Polyrhythm Pulse Animation
+    const dotsA = document.querySelectorAll('#layer-a .dot');
+    const dotsB = document.querySelectorAll('#layer-b .dot');
+    const gnomeMascot = document.getElementById('gnome-mascot');
+    const gnomeArm = document.getElementById('gnome-arm');
+    const gnomeCallout = document.getElementById('gnome-callout');
+    const callouts = [
+      '"Lock into the 4:3 pocket!"',
+      '"Feel the silent bars—don’t rush!"',
+      '"Playing music should feel like play!"',
+      '"New Tempo PR unlocked! +50 XP"'
+    ];
+    let calloutIndex = 0;
+    let step = 0;
+
+    setInterval(() => {
+      // Layer A (4 beats across 12-step LCM)
+      if (step % 3 === 0) {
+        const idxA = (step / 3) % 4;
+        dotsA.forEach((d, i) => d.classList.toggle('active-1', i === idxA));
+
+        // Gnome bobs & taps baton on every main beat
+        gnomeMascot.classList.add('bob');
+        gnomeArm.classList.add('tap');
+        setTimeout(() => {
+          gnomeMascot.classList.remove('bob');
+          gnomeArm.classList.remove('tap');
+        }, 110);
+
+        // Rotate playful tip every 2 full measures
+        if (step === 0) {
+          calloutIndex = (calloutIndex + 1) % callouts.length;
+          gnomeCallout.textContent = callouts[calloutIndex];
+        }
+      }
+
+      // Layer B (3 beats across 12-step LCM)
+      if (step % 4 === 0) {
+        const idxB = (step / 4) % 3;
+        dotsB.forEach((d, i) => d.classList.toggle('active-2', i === idxB));
+      }
+
+      step = (step + 1) % 12;
+    }, 185);
+
+    // 5. Platform Detection (Highlights matching App Store / Mac App Store button)
+    (function detectPlatform() {
+      const ua = navigator.userAgent || navigator.vendor || window.opera;
+      const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isMac = /Macintosh|MacIntel|MacPPC|Mac68K/.test(ua) && !isIOS;
+
+      if (isIOS) {
+        document.getElementById('ios-link').style.outline = '2px solid var(--accent)';
+        // window.location.replace("https://apps.apple.com/app/idYOUR_IOS_APP_ID");
+      } else if (isMac) {
+        document.getElementById('mac-link').classList.remove('secondary');
+        document.getElementById('ios-link').classList.add('secondary');
+        // window.location.replace("https://apps.apple.com/app/idYOUR_MAC_APP_ID");
+      }
+    })();
+  </script>
+</body>
+</html>
