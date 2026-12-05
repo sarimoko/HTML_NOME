@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NOME — Precision Polyrhythm Metronome & RPG Practice Logbook</title>
-  <meta name="description" content="Master your pocket. Own your time. Offline polyrhythm metronome, lesson builder, and RPG-style practice logbook for iOS, iPadOS, and macOS." />
+  <meta name="description" content="Master your pocket. Own your time. Professional-grade polyrhythm metronome, click-track, lesson builder, and RPG practice logbook synced across iOS, iPadOS, and macOS." />
   <meta property="og:title" content="NOME — Master Your Pocket. Own Your Time." />
-  <meta property="og:description" content="Pro-grade rhythm tools simple enough for anyone learning to play music. Pay once, own forever." />
+  <meta property="og:description" content="From practice room to stage—professional-grade rhythm tools synced across Mac, iPad, and iPhone via iCloud." />
   <meta property="og:image" content="https://nome.sarimoko.com/assets/AppIcon.png" />
   <meta property="og:url" content="https://nome.sarimoko.com" />
   <meta name="theme-color" content="#08090B" />
@@ -227,7 +227,7 @@
     .nav-cta:hover { opacity: 0.9; }
 
     /* =========================================
-       HERO SECTION (CLEAN & STREAMLINED)
+       HERO SECTION
        ========================================= */
     .hero {
       padding: 56px 0 64px;
@@ -261,7 +261,7 @@
       margin-bottom: 28px;
     }
 
-    /* Clean Inline Price Strip */
+    /* Clean Price Strip */
     .price-strip {
       display: flex;
       flex-wrap: wrap;
@@ -269,24 +269,12 @@
       gap: 12px;
       margin-bottom: 18px;
     }
-    .price-tag {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 8px;
-    }
     .price-now {
       font-size: 2rem;
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--text);
     }
-    .price-was {
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: var(--muted);
-      text-decoration: line-through;
-    }
-    .price-was.hidden { display: none; }
     .sale-pill {
       font-size: 0.72rem;
       font-weight: 700;
@@ -298,17 +286,6 @@
       padding: 4px 10px;
       border-radius: 999px;
     }
-    .price-switch-link {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 0.8rem;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      cursor: pointer;
-      padding: 4px;
-    }
-    .price-switch-link:hover { color: var(--text); }
 
     /* Store Buttons */
     .store-buttons {
@@ -434,7 +411,6 @@
       border-radius: 999px;
       margin-top: 8px;
     }
-    /* Polyrhythm Beat Dots */
     .rhythm-bars {
       display: flex;
       flex-direction: column;
@@ -558,7 +534,7 @@
     }
     .section-title {
       text-align: center;
-      max-width: 700px;
+      max-width: 720px;
       margin: 0 auto 48px;
     }
     .section-title h2 {
@@ -648,11 +624,26 @@
     }
 
     /* =========================================
-       EXPANSIVE SCREENSHOT SHOWCASE SECTION
+       EXPANSIVE CROSS-PLATFORM ICLOUD SHOWCASE
        ========================================= */
     .showcase-section {
       padding: 72px 0 88px;
       border-top: 1px solid var(--border);
+    }
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--accent-2);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
     }
     .showcase-stack {
       display: flex;
@@ -794,9 +785,14 @@
     .device-caption {
       text-align: center;
       margin-top: 14px;
-      font-size: 0.88rem;
-      font-weight: 600;
+      font-size: 0.9rem;
       color: var(--muted);
+    }
+    .device-caption strong {
+      color: var(--text);
+      display: block;
+      font-size: 0.96rem;
+      margin-bottom: 2px;
     }
 
     /* =========================================
@@ -864,7 +860,7 @@
 
   <!-- HOLIDAY PROMO BANNER -->
   <div class="promo-bar" id="promo-banner">
-    <span>Holiday Launch Sale</span> $4.99 (Reg. $7.99) through New Year's! Pay once, own forever.
+    <span>Holiday Launch Sale</span> Discounted through New Year's! Pay once, own forever.
   </div>
 
   <!-- NAVIGATION -->
@@ -873,14 +869,14 @@
       <a href="/" class="brand">
         <div class="app-icon-wrap">
           <img src="./assets/AppIcon.png" alt="NOME App Icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-          <span class="app-icon-fallback mono" style="display:none;">🍯</span>
+          <span class="app-icon-fallback mono" style="display:none;">N</span>
         </div>
         <span>NOME</span>
       </a>
       <nav class="nav-links">
         <a href="#themes">Themes</a>
         <a href="#features">Features</a>
-        <a href="#screenshots">Screenshots</a>
+        <a href="#screenshots">Workflow</a>
         <a href="/help/">User Guide</a>
         <a href="#download" class="nav-cta">Get NOME</a>
       </nav>
@@ -891,19 +887,16 @@
     <!-- HERO SECTION -->
     <section class="container hero">
       <div>
-        <div class="eyebrow mono">iOS • iPad • macOS</div>
+        <div class="eyebrow mono">iOS • iPadOS • macOS</div>
         <h1>Master your pocket.<br>Own your time.</h1>
         <p class="lead">
-          Precision polyrhythm metronome, customizable lesson builder, and RPG practice Logbook—built for pros, yet simple and playful enough for anyone learning to play music.
+          A professional-grade metronome, click-track, polyrhythm engine, and RPG practice Logbook—built for the studio and stage, yet simple and playful enough for anyone learning to play music.
         </p>
 
-        <!-- CLEAN INLINE PRICE DISPLAY -->
+        <!-- CLEAN PRICE DISPLAY -->
         <div class="price-strip">
-          <div class="price-tag">
-            <span class="price-now mono" data-price-now>$4.99</span>
-            <span class="price-was mono" data-price-was>$7.99</span>
-          </div>
-          <span class="sale-pill" data-sale-pill>Holiday Sale • One-Time Purchase</span>
+          <span class="price-now mono" data-price-now>$4.99</span>
+          <span class="sale-pill" data-sale-pill>Holiday Launch Sale • One-Time Purchase</span>
         </div>
 
         <!-- STORE DOWNLOAD BUTTONS -->
@@ -926,9 +919,9 @@
         </div>
 
         <div class="trust-badges">
-          <span>✓ 100% Offline</span>
-          <span>✓ No Subscriptions</span>
-          <span>✓ Zero Tracking</span>
+          <span>✓ 100% Offline Engine</span>
+          <span>✓ iCloud Sync</span>
+          <span>✓ Zero Subscriptions</span>
         </div>
       </div>
 
@@ -940,27 +933,17 @@
         </div>
 
         <div class="gnome-arena">
-          <!-- Animated Vector NOME Mascot with Customizable Hat & Beard -->
           <svg class="gnome-svg" id="gnome-mascot" viewBox="0 0 180 180" aria-label="NOME Rhythm Gnome">
-            <!-- Shadow -->
             <ellipse cx="90" cy="166" rx="46" ry="8" fill="rgba(0,0,0,0.35)" />
-            <!-- Boots -->
             <rect x="64" y="146" width="20" height="16" rx="7" fill="#2A2421" />
             <rect x="96" y="146" width="20" height="16" rx="7" fill="#2A2421" />
-            <!-- Tunic / Body -->
             <path d="M56 105 C56 90, 124 90, 124 105 L128 148 L52 148 Z" fill="#2B3340" />
-            <!-- Belt -->
             <rect x="54" y="128" width="72" height="9" rx="3" fill="#181B20" />
             <rect x="83" y="126" width="14" height="13" rx="3" fill="#FACC15" />
-            <!-- Beard (Customizable) -->
             <path id="gnome-beard" d="M54 84 C50 116, 72 138, 90 140 C108 138, 130 116, 126 84 Z" fill="#F4F5F7" />
-            <!-- Face / Nose -->
             <circle cx="90" cy="84" r="10" fill="#F6C39B" />
-            <!-- Pointy Hat (Customizable) -->
             <path id="gnome-hat" d="M46 78 C58 72, 122 72, 134 78 L96 14 C92 8, 88 8, 84 14 Z" fill="#FF5500" />
-            <!-- Hat Brim Highlight -->
             <path d="M48 77 Q90 69 132 77" stroke="rgba(255,255,255,0.28)" stroke-width="3" fill="none" stroke-linecap="round" />
-            <!-- Conducting Arm + Wooden Metronome Baton -->
             <g id="gnome-arm">
               <path d="M122 108 L146 92" stroke="#2B3340" stroke-width="11" stroke-linecap="round" />
               <circle cx="147" cy="91" r="6" fill="#F6C39B" />
@@ -972,7 +955,6 @@
           <div class="speech-bubble mono" id="gnome-callout">"Lock into the 4:3 pocket!"</div>
         </div>
 
-        <!-- Live 4:3 Polyrhythm Pulse -->
         <div class="rhythm-bars mono">
           <div class="rhythm-row">
             <span>4 BEAT</span>
@@ -993,7 +975,6 @@
           </div>
         </div>
 
-        <!-- Interactive Hat & Beard Color Unlock Preview -->
         <div class="gnome-customizer">
           <div class="swatch-group">
             <span>Hat:</span>
@@ -1035,7 +1016,7 @@
     <section class="container features" id="features">
       <div class="section-title">
         <h2>Pro-grade precision. Pure musical play.</h2>
-        <p>Deep enough for touring session players and music educators—clear and welcoming enough for beginners building their very first groove.</p>
+        <p>Deep enough for touring session players, live click-tracks, and music educators—clear and welcoming enough for beginners building their very first groove.</p>
       </div>
 
       <div class="grid-2">
@@ -1057,7 +1038,7 @@
           <h3>Custom Voices, Panning &amp; Layered Grooves</h3>
           <p class="card-desc">Hear and feel complex cross-rhythms with crystal-clear separation.</p>
           <ul>
-            <li><strong>Full Mix Control:</strong> Customize individual layer <strong>sounds, volume, and stereo pan</strong> so every pulse sits cleanly in your headphones or monitors.</li>
+            <li><strong>Full Mix Control:</strong> Customize individual layer <strong>sounds, volume, and stereo pan</strong> so every pulse sits cleanly in your in-ears or monitors.</li>
             <li><strong>Visual Subdivision Accents:</strong> High-contrast beat indicators built for zero-glare stage and studio focus.</li>
             <li><strong>Factory &amp; User Presets:</strong> Load classic polyrhythm templates or save and share your custom polyrhythmic grooves.</li>
           </ul>
@@ -1090,18 +1071,19 @@
 
       <!-- "PLAYING MUSIC" CALLOUT -->
       <div class="philosophy-banner">
-        <h3>There’s a reason why they call it “playing music” 🤪</h3>
+        <h3>There’s a reason why they call it “playing music” ^_^</h3>
         <p>
           Metronomes shouldn’t feel like sterile lab equipment. NOME pairs sample-accurate audio engineering with colorful visual feedback, friendly guides, and an RPG gnome companion that keeps rhythm intuitive for kids and rewarding for seasoned pros.
         </p>
       </div>
     </section>
 
-    <!-- EXPANSIVE SCREENSHOT SHOWCASE BELOW -->
+    <!-- EXPANSIVE CROSS-PLATFORM ICLOUD SHOWCASE -->
     <section class="container showcase-section" id="screenshots">
       <div class="section-title">
-        <h2>See NOME in action across every screen.</h2>
-        <p>Full-featured native apps for macOS, iPadOS, and iPhone—with portable <code class="mono">.nome</code> presets, lesson plans, and profiles that AirDrop anywhere.</p>
+        <div class="sync-badge mono">iCloud Sync • Practice to Performance</div>
+        <h2>One click-track ecosystem. Every stage of your craft.</h2>
+        <p>Build custom polyrhythms and lesson plans on your Mac, rehearse from your iPad on the music stand, and run a rock-solid pocket click or check your Logbook on iPhone—all seamlessly synced via iCloud.</p>
       </div>
 
       <div class="showcase-stack">
@@ -1112,7 +1094,7 @@
               <span class="mac-dot red"></span>
               <span class="mac-dot yellow"></span>
               <span class="mac-dot green"></span>
-              <span class="mac-title mono">NOME — macOS Studio &amp; Lesson Workstation</span>
+              <span class="mac-title mono">NOME for macOS — Studio Command &amp; Click-Track Builder</span>
             </div>
             <div class="screen-slot">
               <img src="./assets/screenshot-mac.png" alt="NOME on macOS" onerror="this.style.display='none';" />
@@ -1123,7 +1105,10 @@
               </div>
             </div>
           </div>
-          <div class="device-caption">macOS — Packed with factory presets or build &amp; save your own</div>
+          <div class="device-caption">
+            <strong>Design &amp; Arrange on macOS</strong>
+            Dial in polyrhythm voice panning, tempo ramps, and multi-step lesson plans at your desk—instantly synced to iCloud.
+          </div>
         </div>
 
         <!-- 2. Spacious Side-by-Side iPadOS + iPhone Showcase -->
@@ -1132,7 +1117,7 @@
           <div>
             <div class="frame-ipad">
               <div class="screen-slot">
-                <img src="./assets/screenshot-ipad.webm" alt="NOME on iPadOS" onerror="this.style.display='none';" />
+                <img src="./assets/screenshot-ipad.png" alt="NOME on iPadOS" onerror="this.style.display='none';" />
                 <div class="screen-placeholder">
                   <strong>iPadOS Screenshot Mask (4:3)</strong>
                   <span>Drop your iPad screenshot at:</span>
@@ -1140,7 +1125,10 @@
                 </div>
               </div>
             </div>
-            <div class="device-caption">iPadOS — Explore our lessons &amp; practice routines or build custom ones</div>
+            <div class="device-caption">
+              <strong>Rehearse &amp; Teach on iPadOS</strong>
+              Full-screen stage visibility on your music stand for rehearsals, private lessons, and live tempo cues.
+            </div>
           </div>
 
           <!-- iPhone Frame -->
@@ -1156,7 +1144,10 @@
                 </div>
               </div>
             </div>
-            <div class="device-caption">iPhone — Sync all your presets &amp; lessons across all your devices with iCloud.</div>
+            <div class="device-caption">
+              <strong>Perform &amp; Track on iPhone</strong>
+              Pocket-ready click-track for in-ear monitors plus automatic Logbook stats wherever you play.
+            </div>
           </div>
         </div>
       </div>
@@ -1166,14 +1157,11 @@
     <section class="container">
       <div class="cta-box">
         <h2>Pay once, own forever.</h2>
-        <p>No accounts, no tracking, no subscriptions. <br>Start leveling up your internal clock today.</p>
+        <p>No accounts, no tracking, no subscriptions. Start leveling up your internal clock across Mac, iPad, and iPhone today.</p>
 
         <div class="price-strip">
-          <div class="price-tag">
-            <span class="price-now mono" data-price-now>$4.99</span>
-            <span class="price-was mono" data-price-was>$7.99</span>
-          </div>
-          <span class="sale-pill" data-sale-pill>Holiday Sale • One-Time Purchase</span>
+          <span class="price-now mono" data-price-now>$4.99</span>
+          <span class="sale-pill" data-sale-pill>Holiday Launch Sale • One-Time Purchase</span>
         </div>
 
         <div class="store-buttons">
@@ -1220,36 +1208,19 @@
       });
     });
 
-    // 2. Clean Sale vs Regular Price Toggle ($4.99 vs $7.99)
-    let isSaleActive = new URLSearchParams(window.location.search).get('sale') !== 'off';
-    const toggleBtn = document.getElementById('toggle-sale-btn');
+    // 2. Clean Sale / Regular Price State ($4.99 default; ?sale=off switches to $7.99)
+    const isSaleActive = new URLSearchParams(window.location.search).get('sale') !== 'off';
     const promoBanner = document.getElementById('promo-banner');
 
-    function updatePricingUI() {
-      document.querySelectorAll('[data-price-now]').forEach(el => {
-        el.textContent = isSaleActive ? '$4.99' : '$7.99';
-      });
-      document.querySelectorAll('[data-price-was]').forEach(el => {
-        el.classList.toggle('hidden', !isSaleActive);
-      });
-      document.querySelectorAll('[data-sale-pill]').forEach(el => {
-        el.textContent = isSaleActive ? 'Holiday Sale • One-Time Purchase' : 'One-Time Purchase';
-      });
-      if (toggleBtn) {
-        toggleBtn.textContent = isSaleActive ? 'View regular price ($7.99)' : 'View holiday sale ($4.99)';
-      }
-      if (promoBanner) {
-        promoBanner.classList.toggle('hidden', !isSaleActive);
-      }
+    document.querySelectorAll('[data-price-now]').forEach(el => {
+      el.textContent = isSaleActive ? '$4.99' : '$7.99';
+    });
+    document.querySelectorAll('[data-sale-pill]').forEach(el => {
+      el.textContent = isSaleActive ? 'Holiday Launch Sale • One-Time Purchase' : 'One-Time Purchase';
+    });
+    if (promoBanner) {
+      promoBanner.classList.toggle('hidden', !isSaleActive);
     }
-
-    if (toggleBtn) {
-      toggleBtn.addEventListener('click', () => {
-        isSaleActive = !isSaleActive;
-        updatePricingUI();
-      });
-    }
-    updatePricingUI();
 
     // 3. Gnome Mascot Hat & Beard Color Swatches
     const gnomeHat = document.getElementById('gnome-hat');
@@ -1273,20 +1244,18 @@
     const gnomeCallout = document.getElementById('gnome-callout');
     const callouts = [
       '"Lock into the 4:3 pocket!"',
-      '"Feel the silent bars &amp; don’t rush!"',
+      '"Feel the silent bars—don’t rush!"',
       '"Playing music should feel like play!"',
-      '"New Tempo PR unlocked! +50 XP"'
+      '"Synced via iCloud—ready for stage!"'
     ];
     let calloutIndex = 0;
     let step = 0;
 
     setInterval(() => {
-      // Layer A (4 beats across 12-step LCM)
       if (step % 3 === 0) {
         const idxA = (step / 3) % 4;
         dotsA.forEach((d, i) => d.classList.toggle('active-1', i === idxA));
 
-        // Gnome bobs & taps baton on every main beat
         gnomeMascot.classList.add('bob');
         gnomeArm.classList.add('tap');
         setTimeout(() => {
@@ -1294,14 +1263,12 @@
           gnomeArm.classList.remove('tap');
         }, 110);
 
-        // Rotate playful tip every 2 full measures
         if (step === 0) {
           calloutIndex = (calloutIndex + 1) % callouts.length;
           gnomeCallout.textContent = callouts[calloutIndex];
         }
       }
 
-      // Layer B (3 beats across 12-step LCM)
       if (step % 4 === 0) {
         const idxB = (step / 4) % 3;
         dotsB.forEach((d, i) => d.classList.toggle('active-2', i === idxB));
@@ -1318,11 +1285,9 @@
 
       if (isIOS) {
         document.getElementById('ios-link').style.outline = '2px solid var(--accent)';
-        // window.location.replace("https://apps.apple.com/app/idYOUR_IOS_APP_ID");
       } else if (isMac) {
         document.getElementById('mac-link').classList.remove('secondary');
         document.getElementById('ios-link').classList.add('secondary');
-        // window.location.replace("https://apps.apple.com/app/idYOUR_MAC_APP_ID");
       }
     })();
   </script>
