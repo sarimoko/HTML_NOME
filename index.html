@@ -136,7 +136,7 @@
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; }
     .mono { font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
     /* =========================================
        PROMO BANNER
@@ -175,14 +175,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 66px;
+      height: 64px;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
       font-weight: 800;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       letter-spacing: 0.08em;
     }
     .app-icon-wrap {
@@ -210,8 +210,8 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
-      font-size: 0.92rem;
+      gap: 20px;
+      font-size: 0.9rem;
       font-weight: 500;
       color: var(--muted);
     }
@@ -219,9 +219,9 @@
     .nav-cta {
       background: var(--accent);
       color: var(--accent-text) !important;
-      padding: 8px 16px;
+      padding: 7px 15px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       transition: opacity 0.2s;
     }
@@ -231,7 +231,7 @@
        HERO SECTION
        ========================================= */
     .hero {
-      padding: 52px 0 60px;
+      padding: 52px 0 56px;
       display: grid;
       grid-template-columns: 1.12fr 0.88fr;
       gap: 44px;
@@ -241,7 +241,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.09em;
@@ -259,16 +259,16 @@
       transform: translateY(-1px);
     }
     .hero h1 {
-      font-size: clamp(2.4rem, 4.8vw, 3.7rem);
+      font-size: clamp(2.35rem, 4.6vw, 3.55rem);
       font-weight: 800;
-      line-height: 1.06;
+      line-height: 1.07;
       letter-spacing: -0.03em;
       margin-bottom: 16px;
     }
     .hero p.lead {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       color: var(--muted);
-      max-width: 540px;
+      max-width: 520px;
       margin-bottom: 24px;
     }
 
@@ -281,7 +281,7 @@
       margin-bottom: 18px;
     }
     .price-now {
-      font-size: 2rem;
+      font-size: 1.95rem;
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--text);
@@ -345,7 +345,7 @@
       opacity: 0.75;
     }
     .store-btn-text strong {
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 700;
     }
 
@@ -363,7 +363,7 @@
     .gnome-stage {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 28px;
+      border-radius: 26px;
       padding: 22px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
       text-align: center;
@@ -394,15 +394,13 @@
     .gnome-arena {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 18px;
       padding: 18px 16px 14px;
       margin-bottom: 14px;
-      position: relative;
-      overflow: hidden;
     }
     .gnome-svg {
-      width: 148px;
-      height: 148px;
+      width: 144px;
+      height: 144px;
       margin: 0 auto;
       display: block;
       transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1);
@@ -496,7 +494,7 @@
     .swatch:hover { transform: scale(1.18); }
 
     /* =========================================
-       CENTERED THEME BAR
+       CENTERED 9-THEME BAR
        ========================================= */
     .theme-section {
       padding: 32px 20px;
@@ -544,252 +542,28 @@
     }
 
     /* =========================================
-       MORPHING HARDWARE CAROUSEL (VIDEO + SCREENSHOTS)
+       COMPACT FEATURE ACCORDIONS
        ========================================= */
-    .carousel-section {
-      padding: 72px 0;
+    .features-section {
+      padding: 64px 0 76px;
     }
     .section-title {
       text-align: center;
-      max-width: 680px;
+      max-width: 640px;
       margin: 0 auto 32px;
     }
     .section-title h2 {
-      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+      font-size: clamp(1.75rem, 3.2vw, 2.25rem);
       font-weight: 800;
       letter-spacing: -0.02em;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .section-title p {
       color: var(--muted);
-      font-size: 1.02rem;
-    }
-
-    /* Carousel Controls */
-    .carousel-nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 32px;
-    }
-    .slide-pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .slide-pill:hover { color: var(--text); border-color: var(--accent); }
-    .slide-pill.active {
-      background: var(--accent);
-      color: var(--accent-text);
-      border-color: var(--accent);
-    }
-
-    /* Morphing Hardware Stage */
-    .morph-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 440px;
-    }
-    .hardware-shell {
-      width: 100%;
-      transition: max-width 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.4s ease, border-width 0.4s ease;
-      overflow: hidden;
-      position: relative;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.48);
-    }
-
-    /* Mode 1: macOS Laptop Window */
-    .hardware-shell[data-device="mac"] {
-      max-width: 880px;
-      background: #1B1D23;
-      border: 1px solid #353945;
-      border-radius: 16px;
-    }
-    .hardware-shell[data-device="mac"] .mac-bar { display: flex; }
-    .hardware-shell[data-device="mac"] .dynamic-island { display: none; }
-    .hardware-shell[data-device="mac"] .media-viewport { aspect-ratio: 16 / 10; }
-
-    /* Mode 2: iPadOS Tablet Bezel */
-    .hardware-shell[data-device="ipad"] {
-      max-width: 720px;
-      background: #121316;
-      border: 12px solid #1E2026;
-      outline: 1px solid #383C47;
-      border-radius: 26px;
-    }
-    .hardware-shell[data-device="ipad"] .mac-bar { display: none; }
-    .hardware-shell[data-device="ipad"] .dynamic-island { display: none; }
-    .hardware-shell[data-device="ipad"] .media-viewport { aspect-ratio: 4 / 3; }
-
-    /* Mode 3: iPhone Bezel */
-    .hardware-shell[data-device="iphone"] {
-      max-width: 310px;
-      background: #121316;
-      border: 10px solid #1E2026;
-      outline: 1px solid #383C47;
-      border-radius: 38px;
-    }
-    .hardware-shell[data-device="iphone"] .mac-bar { display: none; }
-    .hardware-shell[data-device="iphone"] .dynamic-island { display: block; }
-    .hardware-shell[data-device="iphone"] .media-viewport { aspect-ratio: 9 / 19.5; }
-
-    /* Laptop Base Lip (Shown only in Mac mode) */
-    .mac-chin {
-      width: 100%;
-      max-width: 960px;
-      height: 14px;
-      background: linear-gradient(180deg, #3A3F4B 0%, #23262E 100%);
-      border-radius: 0 0 14px 14px;
-      margin: 0 auto;
-      transition: opacity 0.25s ease;
-    }
-    .mac-chin.hidden { display: none; }
-
-    .mac-bar {
-      height: 30px;
-      background: #252830;
-      border-bottom: 1px solid #353945;
-      padding: 0 14px;
-      align-items: center;
-      gap: 7px;
-    }
-    .mac-dot { width: 10px; height: 10px; border-radius: 50%; }
-    .mac-dot.red { background: #FF5F56; }
-    .mac-dot.yellow { background: #FFBD2E; }
-    .mac-dot.green { background: #27C93F; }
-    .mac-title {
-      margin-left: 8px;
-      font-size: 0.75rem;
-      color: #9CA3AF;
-      font-weight: 600;
-    }
-    .dynamic-island {
-      position: absolute;
-      top: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 68px;
-      height: 18px;
-      background: #000000;
-      border-radius: 999px;
-      z-index: 6;
-      pointer-events: none;
-    }
-
-    /* Media Viewport inside the Morphing Mask */
-    .media-viewport {
-      position: relative;
-      width: 100%;
-      background: var(--bg);
-      overflow: hidden;
-    }
-    .carousel-slide {
-      display: none;
-      width: 100%;
-      height: 100%;
-      position: relative;
-    }
-    .carousel-slide.active {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .carousel-slide img,
-    .carousel-slide iframe,
-    .carousel-slide video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border: none;
-      display: block;
-      position: relative;
-      z-index: 2;
-    }
-    .media-placeholder {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-      background: radial-gradient(circle at center, var(--surface-2) 0%, var(--bg) 100%);
-      color: var(--muted);
-      font-size: 0.88rem;
-      gap: 8px;
-    }
-    .media-placeholder strong { color: var(--text); font-size: 1rem; }
-    .media-placeholder code {
-      color: var(--accent);
-      font-size: 0.78rem;
-      background: var(--surface);
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-    }
-
-    /* Carousel Footer Controls */
-    .carousel-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      width: 100%;
-      max-width: 880px;
-      margin-top: 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 14px 20px;
-      border-radius: 16px;
-    }
-    .carousel-caption strong {
-      display: block;
-      font-size: 0.96rem;
-      color: var(--text);
-    }
-    .carousel-caption span {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-    .arrow-group {
-      display: flex;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-    .arrow-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: border-color 0.15s;
-    }
-    .arrow-btn:hover { border-color: var(--accent); }
-
-    /* =========================================
-       CLEAN GETTING-STARTED ACCORDIONS (NO WALL OF TEXT)
-       ========================================= */
-    .walkthrough-section {
-      padding: 64px 0 80px;
-      border-top: 1px solid var(--border);
+      font-size: 1rem;
     }
     .accordion-stack {
-      max-width: 780px;
+      max-width: 760px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -799,7 +573,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 20px 24px;
+      padding: 18px 22px;
       transition: border-color 0.2s ease;
     }
     details.step-card[open] {
@@ -823,19 +597,19 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--accent);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       padding: 4px 10px;
       border-radius: 8px;
       flex-shrink: 0;
     }
     .step-title-group h3 {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: var(--text);
     }
     .step-title-group p {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--muted);
     }
     .step-toggle-icon {
@@ -848,18 +622,17 @@
       transform: rotate(45deg);
     }
     .step-body {
-      margin-top: 16px;
-      padding-top: 16px;
+      margin-top: 14px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.93rem;
     }
     .step-body ul {
       list-style: none;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-bottom: 12px;
     }
     .step-body li {
       padding-left: 16px;
@@ -871,41 +644,10 @@
       position: absolute;
       left: 0;
     }
-    .pro-tip {
-      background: var(--surface-2);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.84rem;
-      color: var(--text);
-    }
 
     /* =========================================
-       BOTTOM CTA & FOOTER
+       FOOTER
        ========================================= */
-    .cta-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 48px 28px;
-      text-align: center;
-      margin-bottom: 72px;
-    }
-    .cta-box h2 {
-      font-size: clamp(1.75rem, 3.5vw, 2.35rem);
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-    .cta-box p {
-      color: var(--muted);
-      max-width: 520px;
-      margin: 0 auto 24px;
-      font-size: 1rem;
-    }
-    .cta-box .price-strip,
-    .cta-box .store-buttons {
-      justify-content: center;
-    }
-
     footer {
       border-top: 1px solid var(--border);
       padding: 32px 0;
@@ -945,7 +687,6 @@
       width: 100%;
       padding: 28px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-      position: relative;
       text-align: left;
     }
     .modal-tag {
@@ -958,12 +699,12 @@
       display: block;
     }
     .modal-card h3 {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 800;
       margin-bottom: 10px;
     }
     .modal-card p {
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       color: var(--muted);
       margin-bottom: 18px;
     }
@@ -980,7 +721,6 @@
 
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; padding-top: 32px; }
-      .carousel-footer { flex-direction: column; text-align: center; }
     }
     @media (max-width: 600px) {
       .nav-links a:not(.nav-cta) { display: none; }
@@ -1012,11 +752,10 @@
         <span>NOME</span>
       </a>
       <nav class="nav-links">
-        <a href="#preview">Tour</a>
         <a href="#themes">Themes</a>
-        <a href="#guide">Quick Start</a>
-        <a href="/help/">Help</a>
-        <a href="#download" class="nav-cta">Get NOME</a>
+        <a href="#features">Features</a>
+        <a href="/help/">Support &amp; Guide</a>
+        <a href="https://apps.apple.com/app/id6841791867" class="nav-cta">App Store</a>
       </nav>
     </div>
   </header>
@@ -1060,7 +799,7 @@
 
         <div class="trust-badges">
           <span>✓ iPhone, iPad &amp; Mac Included</span>
-          <span>✓ iCloud Sync</span>
+          <span>✓ 100% Offline + iCloud Sync</span>
           <span>✓ No Subscriptions</span>
         </div>
       </div>
@@ -1137,7 +876,7 @@
     <section class="theme-section" id="themes">
       <div class="container">
         <h2>9 Studio, Stage &amp; Kid-Friendly Themes</h2>
-        <p>Tap any theme to test NOME’s zero-glare stage and studio palettes right on this page.</p>
+        <p>Tap any theme to test NOME’s zero-glare stage and studio palettes live.</p>
         <div class="theme-pills" role="group" aria-label="Theme Switcher">
           <button type="button" class="theme-btn active" data-set-theme="stage">Stage (OLED Dark)</button>
           <button type="button" class="theme-btn" data-set-theme="studio">Studio</button>
@@ -1152,264 +891,97 @@
       </div>
     </section>
 
-    <!-- MORPHING DEVICE CAROUSEL (VIDEO + SCREENSHOTS) -->
-    <section class="container carousel-section" id="preview">
+    <!-- COMPACT FEATURE ACCORDIONS -->
+    <section class="container features-section" id="features">
       <div class="section-title">
-        <h2>From practice room to stage—synced via iCloud.</h2>
-        <p>Step through the tour below to watch the frame morph from macOS to iPadOS and iPhone.</p>
-      </div>
-
-      <!-- Direct Slide Jump Pills -->
-      <div class="carousel-nav" id="carousel-pills"></div>
-
-      <!-- Morphing Hardware Frame -->
-      <div class="morph-stage">
-        <div class="hardware-shell" id="hardware-shell" data-device="mac">
-          <!-- macOS Window Chrome -->
-          <div class="mac-bar">
-            <span class="mac-dot red"></span>
-            <span class="mac-dot yellow"></span>
-            <span class="mac-dot green"></span>
-            <span class="mac-title mono" id="mac-window-title">NOME — macOS</span>
-          </div>
-
-          <!-- iPhone Dynamic Island -->
-          <div class="dynamic-island"></div>
-
-          <!-- Slides Viewport -->
-          <div class="media-viewport">
-            <!-- =========================================================================
-                 HOW TO ADD/EDIT SLIDES:
-                 Each .carousel-slide needs:
-                   data-device="mac" | "ipad" | "iphone"
-                   data-label="Short Pill Label"
-                   data-title="Caption Heading"
-                   data-desc="Caption Description"
-                 ========================================================================= -->
-
-            <!-- SLIDE 1: macOS Video Walkthrough (Uncomment iframe when YouTube video is ready) -->
-            <div class="carousel-slide active"
-                 data-device="mac"
-                 data-label="1. macOS Walkthrough"
-                 data-title="macOS Studio &amp; Click-Track Tour"
-                 data-desc="Build polyrhythms, stereo voice mixes, and custom lesson plans on your Mac—synced to iCloud.">
-              <!--
-              <iframe
-                src="https://www.youtube.com/embed/YOUR_YOUTUBE_VIDEO_ID?rel=0"
-                title="NOME macOS Walkthrough"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen>
-              </iframe>
-              -->
-              <div class="media-placeholder">
-                <strong>macOS Video / Demo Slot (16:10)</strong>
-                <span>Uncomment the YouTube <code>&lt;iframe&gt;</code> in Slide 1 when your video is live—or drop a fallback image below.</span>
-                <code>assets/screenshot-mac-1.png</code>
-              </div>
-            </div>
-
-            <!-- SLIDE 2: macOS Screenshot (Stays in Laptop Mask) -->
-            <div class="carousel-slide"
-                 data-device="mac"
-                 data-label="2. macOS Polyrhythms"
-                 data-title="Polyrhythm Mixer &amp; Tempo Ramping"
-                 data-desc="Dial in individual voice sounds, volume, pan, and static or dynamic bar muting.">
-              <img src="./assets/screenshot-mac.png" alt="NOME macOS Screenshot" onerror="this.style.display='none';" />
-              <div class="media-placeholder">
-                <strong>macOS Screenshot Slot (16:10)</strong>
-                <span>Place your Mac capture at:</span>
-                <code>assets/screenshot-mac.png</code>
-              </div>
-            </div>
-
-            <!-- SLIDE 3: iPadOS Screenshot (Morphs Mask into iPad) -->
-            <div class="carousel-slide"
-                 data-device="ipad"
-                 data-label="3. iPadOS Stand View"
-                 data-title="iPadOS Music Stand &amp; Lesson Guides"
-                 data-desc="High-visibility beat blocks and guided tempo routines built for rehearsals and private lessons.">
-              <img src="./assets/screenshot-ipad.png" alt="NOME iPadOS Screenshot" onerror="this.style.display='none';" />
-              <div class="media-placeholder">
-                <strong>iPadOS Screenshot Slot (4:3)</strong>
-                <span>Place your iPad capture at:</span>
-                <code>assets/screenshot-ipad.png</code>
-              </div>
-            </div>
-
-            <!-- SLIDE 4: iPhone Screenshot (Morphs Mask into iPhone) -->
-            <div class="carousel-slide"
-                 data-device="iphone"
-                 data-label="4. iPhone &amp; RPG Logbook"
-                 data-title="Pocket Click-Track &amp; RPG Gnome Avatar"
-                 data-desc="Run in-ear click tracks on stage, track BPM PRs automatically, and customize your NOME’s hat &amp; beard.">
-              <img src="./assets/screenshot-iphone.png" alt="NOME iPhone Screenshot" onerror="this.style.display='none';" />
-              <div class="media-placeholder">
-                <strong>iPhone Screenshot Slot</strong>
-                <span>Place your iPhone capture at:</span>
-                <code>assets/screenshot-iphone.png</code>
-              </div>
-            </div>
-
-            <!--
-            =========================================================================
-            EXTRA SLIDE TEMPLATE (Copy & paste above to add more videos or screenshots)
-            =========================================================================
-            <div class="carousel-slide"
-                 data-device="mac"
-                 data-label="5. Extra View"
-                 data-title="Your Slide Title"
-                 data-desc="Your short description here.">
-              <img src="./assets/screenshot-extra.png" alt="NOME Extra Screenshot" onerror="this.style.display='none';" />
-              <div class="media-placeholder">
-                <strong>Extra Screenshot Slot</strong>
-                <code>assets/screenshot-extra.png</code>
-              </div>
-            </div>
-            -->
-          </div>
-        </div>
-
-        <!-- Laptop Chin (Automatically shows when data-device="mac") -->
-        <div class="mac-chin" id="mac-chin"></div>
-
-        <!-- Caption + Next/Prev Buttons -->
-        <div class="carousel-footer">
-          <div class="carousel-caption">
-            <strong id="slide-title">macOS Studio &amp; Click-Track Tour</strong>
-            <span id="slide-desc">Build polyrhythms, stereo voice mixes, and custom lesson plans on your Mac—synced to iCloud.</span>
-          </div>
-          <div class="arrow-group">
-            <button type="button" class="arrow-btn" id="prev-slide">&larr; Prev</button>
-            <button type="button" class="arrow-btn" id="next-slide">Next &rarr;</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- INTERACTIVE GETTING STARTED ACCORDIONS (CLEAN & SCANNABLE) -->
-    <section class="container walkthrough-section" id="guide">
-      <div class="section-title">
-        <h2>Quick-Start Guide: How NOME Works</h2>
-        <p>Tap any step below to explore how NOME scales from a kid’s first 4/4 beat to pro polyrhythmic click-tracks.</p>
+        <h2>Everything inside NOME</h2>
+        <p>Tap any section below to see how NOME grows with you from day one to the main stage.</p>
       </div>
 
       <div class="accordion-stack">
-        <!-- Step 1 -->
+        <!-- 01 -->
         <details class="step-card" open>
           <summary>
             <div class="step-left">
-              <span class="step-num mono">STEP 01</span>
+              <span class="step-num mono">01</span>
               <div class="step-title-group">
-                <h3>Set Your Pocket (Advanced Metronome &amp; Presets)</h3>
-                <p>Tempo ramping, static/dynamic muting, and shareable .nome presets.</p>
+                <h3>Advanced Metronome &amp; Practice Tools</h3>
+                <p>Tempo ramp, static &amp; dynamic muting, and shareable .nome presets.</p>
               </div>
             </div>
             <span class="step-toggle-icon">+</span>
           </summary>
           <div class="step-body">
             <ul>
-              <li><strong>Beginner-Simple Start:</strong> Pick a tempo, tap Play, and follow large visual beat blocks designed so even young beginners can see and feel the downbeat immediately.</li>
-              <li><strong>Pro Practice Tools:</strong> Turn on gradual <strong>Tempo Ramp</strong> to build speed automatically, or use <strong>Static &amp; Dynamic Bar Muting</strong> to drop clicks and test your internal clock.</li>
-              <li><strong>Factory &amp; User Presets:</strong> Start with built-in Factory Presets or save your own setups and AirDrop them as <code class="mono">.nome</code> files.</li>
+              <li><strong>Beginner-Simple Start:</strong> Pick a tempo, tap Play, and follow large visual beat blocks designed so even young starters feel the downbeat immediately.</li>
+              <li><strong>Pro Practice Tools:</strong> Gradual <strong>Tempo Ramp</strong> plus <strong>Static &amp; Dynamic Bar Muting</strong> to test your internal clock across silent bars.</li>
+              <li><strong>Factory &amp; User Presets:</strong> Built-in warm-up setups plus customizable, savable User Presets you can AirDrop via <code class="mono">.nome</code> files.</li>
             </ul>
-            <div class="pro-tip">
-              <strong>Try this:</strong> Mute 1 bar out of every 4—if you land right on Beat 1 when the click returns, your pocket is locked in.
-            </div>
           </div>
         </details>
 
-        <!-- Step 2 -->
+        <!-- 02 -->
         <details class="step-card">
           <summary>
             <div class="step-left">
-              <span class="step-num mono">STEP 02</span>
+              <span class="step-num mono">02</span>
               <div class="step-title-group">
-                <h3>Layer Complex Grooves (Polyrhythm Mixer)</h3>
-                <p>Custom sounds, independent volume, and stereo pan per rhythm voice.</p>
+                <h3>Polyrhythm Engine &amp; Voice Mixer</h3>
+                <p>Custom sounds, independent volume, stereo pan, and shareable presets.</p>
               </div>
             </div>
             <span class="step-toggle-icon">+</span>
           </summary>
           <div class="step-body">
             <ul>
-              <li><strong>Independent Voice Control:</strong> Stack odd meters and polyrhythms (like 4:3 or 5:4) with separate <strong>sound choices, volume faders, and stereo panning</strong> for every layer.</li>
-              <li><strong>Stage &amp; In-Ear Ready:</strong> Pan one pulse slightly left and another slightly right so complex cross-rhythms stay crystal clear on stage.</li>
-              <li><strong>Shareable Mixes:</strong> Save custom polyrhythms as User Presets and share them with bandmates in seconds.</li>
+              <li><strong>Per-Layer Mix Control:</strong> Customize each rhythm voice’s <strong>sound, volume, and stereo pan</strong> for crystal-clear separation in headphones or in-ears.</li>
+              <li><strong>Odd Meters &amp; Cross-Rhythms:</strong> Stack complex signatures (5/4, 7/8, 11/8, 4:3, 5:4) with high-contrast subdivision accents.</li>
+              <li><strong>Shareable Grooves:</strong> Save custom polyrhythm mixes and share them with bandmates or students.</li>
             </ul>
           </div>
         </details>
 
-        <!-- Step 3 -->
+        <!-- 03 -->
         <details class="step-card">
           <summary>
             <div class="step-left">
-              <span class="step-num mono">STEP 03</span>
+              <span class="step-num mono">03</span>
               <div class="step-title-group">
-                <h3>Follow Guides or Build Lessons (Lessons &amp; Builder)</h3>
-                <p>Prebuilt time-change routines plus a custom Lesson Plan Builder.</p>
+                <h3>Prebuilt Guides &amp; Lesson Plan Builder</h3>
+                <p>Structured time-change routines plus a custom shareable lesson builder.</p>
               </div>
             </div>
             <span class="step-toggle-icon">+</span>
           </summary>
           <div class="step-body">
             <ul>
-              <li><strong>Prebuilt Guides:</strong> Jump into ready-made routines for common time-signature transitions, odd-meter warm-ups, and tempo ladders.</li>
-              <li><strong>Lesson Plan Builder:</strong> Chain grooves, bar counts, and target BPM goals into custom multi-step routines for yourself or your students.</li>
-              <li><strong>Verified Practice Reports:</strong> Share lesson plans via <code class="mono">.nome</code> files and have students export reports showing active minutes and starting vs. ending BPM.</li>
+              <li><strong>Prebuilt Guides:</strong> Step-by-step routines for common time changes, odd-meter transitions, and tempo-building ladders.</li>
+              <li><strong>Lesson Plan Builder:</strong> Chain grooves, bar counts, and target BPM goals into custom multi-step lesson plans.</li>
+              <li><strong>Verified Practice Reports:</strong> Share lesson plans with students and export reports showing active minutes and starting vs. ending BPM.</li>
             </ul>
           </div>
         </details>
 
-        <!-- Step 4 -->
+        <!-- 04 -->
         <details class="step-card">
           <summary>
             <div class="step-left">
-              <span class="step-num mono">STEP 04</span>
+              <span class="step-num mono">04</span>
               <div class="step-title-group">
-                <h3>Level Up Your NOME (RPG Logbook &amp; Analytics)</h3>
-                <p>Auto-tracked sessions, BPM PRs, charts, and unlockable gnome colors.</p>
+                <h3>RPG Logbook, Charts &amp; NOME Avatars</h3>
+                <p>Auto-tracked sessions, BPM PRs, analytics, and unlockable gnome colors.</p>
               </div>
             </div>
             <span class="step-toggle-icon">+</span>
           </summary>
           <div class="step-body">
             <ul>
-              <li><strong>Zero-Effort Tracking:</strong> Every time the audio engine runs, NOME logs an individual session entry, tracks <strong>BPM Personal Records (PRs)</strong>, and updates your practice charts.</li>
-              <li><strong>Customize Your NOME Avatar:</strong> Pick your gnome’s <strong>hat &amp; beard colors</strong>, earn experience titles, and unlock rare NOME colorways through achievements.</li>
-              <li><strong>Share Your Profile:</strong> Export a shareable RPG profile or Session Flex Card to celebrate streaks and speed milestones.</li>
+              <li><strong>Automatic Session Entries:</strong> Tracks real active-audio runtime as individual log entries with <strong>BPM Personal Records (PRs)</strong> and <strong>graphical charts</strong>.</li>
+              <li><strong>Customizable NOME Avatars:</strong> Choose your NOME’s <strong>hat &amp; beard colors</strong>, earn experience titles, and unlock rare colors via achievements.</li>
+              <li><strong>Shareable Profile:</strong> Share your RPG profile card, streaks, and unlocked avatar with friends.</li>
             </ul>
           </div>
         </details>
-      </div>
-    </section>
-
-    <!-- BOTTOM CTA -->
-    <section class="container">
-      <div class="cta-box">
-        <h2>Pay once, own forever.</h2>
-        <p>Universal Purchase across iPhone, iPad, and Mac. No accounts, no tracking, no subscriptions.</p>
-
-        <div class="price-strip">
-          <span class="price-now mono" data-price-now>$4.99</span>
-          <span class="sale-pill" data-sale-pill>Holiday Launch Sale • Universal Purchase</span>
-        </div>
-
-        <div class="store-buttons">
-          <a href="https://apps.apple.com/app/id6841791867" class="store-btn">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.96 1.07.08 2.16-.53 2.83-1.34z"/></svg>
-            <div class="store-btn-text">
-              <small>Download on the</small>
-              <strong>App Store (iOS &amp; iPad)</strong>
-            </div>
-          </a>
-          <a href="https://apps.apple.com/app/id6841791867" class="store-btn secondary">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-6v2h2a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h2v-2H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2v9h14V7H5z"/></svg>
-            <div class="store-btn-text">
-              <small>Download on the</small>
-              <strong>Mac App Store</strong>
-            </div>
-          </a>
-        </div>
       </div>
     </section>
   </main>
@@ -1464,49 +1036,7 @@
       promoBanner.classList.toggle('hidden', !isSaleActive);
     }
 
-    // 3. Morphing Device Carousel Logic
-    const slides = Array.from(document.querySelectorAll('.carousel-slide'));
-    const pillContainer = document.getElementById('carousel-pills');
-    const hardwareShell = document.getElementById('hardware-shell');
-    const macChin = document.getElementById('mac-chin');
-    const macWindowTitle = document.getElementById('mac-window-title');
-    const slideTitle = document.getElementById('slide-title');
-    const slideDesc = document.getElementById('slide-desc');
-    let currentSlide = 0;
-
-    // Build top navigation pills dynamically from slides
-    slides.forEach((slide, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'slide-pill' + (idx === 0 ? ' active' : '');
-      btn.textContent = slide.getAttribute('data-label') || `Slide ${idx + 1}`;
-      btn.addEventListener('click', () => goToSlide(idx));
-      pillContainer.appendChild(btn);
-    });
-
-    function goToSlide(index) {
-      currentSlide = (index + slides.length) % slides.length;
-      const activeSlide = slides[currentSlide];
-      const device = activeSlide.getAttribute('data-device') || 'mac';
-
-      // Switch visible slide
-      slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
-      Array.from(pillContainer.children).forEach((p, i) => p.classList.toggle('active', i === currentSlide));
-
-      // Morph hardware bezel (mac / ipad / iphone)
-      hardwareShell.setAttribute('data-device', device);
-      macChin.classList.toggle('hidden', device !== 'mac');
-      macWindowTitle.textContent = activeSlide.getAttribute('data-title') || 'NOME — macOS';
-
-      // Update caption
-      slideTitle.innerHTML = activeSlide.getAttribute('data-title') || '';
-      slideDesc.innerHTML = activeSlide.getAttribute('data-desc') || '';
-    }
-
-    document.getElementById('prev-slide').addEventListener('click', () => goToSlide(currentSlide - 1));
-    document.getElementById('next-slide').addEventListener('click', () => goToSlide(currentSlide + 1));
-
-    // 4. Easter Egg Pop-Up Modal System
+    // 3. Easter Egg Pop-Up Modal System
     const modal = document.getElementById('easter-modal');
     const modalTag = document.getElementById('modal-tag');
     const modalTitle = document.getElementById('modal-title');
@@ -1546,7 +1076,7 @@
       if (e.target === modal) modal.classList.remove('open');
     });
 
-    // 5. Gnome Mascot Hat & Beard Color Swatches
+    // 4. Gnome Mascot Hat & Beard Color Swatches
     const gnomeHat = document.getElementById('gnome-hat');
     const gnomeBeard = document.getElementById('gnome-beard');
     document.querySelectorAll('[data-hat]').forEach(btn => {
@@ -1560,7 +1090,7 @@
       });
     });
 
-    // 6. Rhythm Gnome Conducting + 4:3 Polyrhythm Pulse Animation
+    // 5. Rhythm Gnome Conducting + 4:3 Polyrhythm Pulse Animation
     const dotsA = document.querySelectorAll('#layer-a .dot');
     const dotsB = document.querySelectorAll('#layer-b .dot');
     const gnomeMascot = document.getElementById('gnome-mascot');
@@ -1601,7 +1131,7 @@
       step = (step + 1) % 12;
     }, 185);
 
-    // 7. Platform Detection (Highlights matching App Store / Mac App Store button)
+    // 6. Platform Detection (Highlights matching App Store / Mac App Store button)
     (function detectPlatform() {
       const ua = navigator.userAgent || navigator.vendor || window.opera;
       const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
