@@ -4,19 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NOME Help &amp; User Guide — Sarimoko</title>
-  <meta name="description" content="Official documentation, FAQ, .nome presets & lesson plan guide, and support for NOME on iOS, iPadOS, and macOS." />
+  <meta name="description" content="Official documentation, FAQ, .nome presets &amp; lesson plan guide, and support for NOME on iOS, iPadOS, and macOS." />
   <link rel="icon" type="image/png" href="../assets/AppIcon.png" />
   <link rel="apple-touch-icon" href="../assets/AppIcon.png" />
   <style>
     :root {
       --bg: #08090B;
-      --surface: #121419;
-      --surface-2: #1A1D24;
-      --border: #272B36;
+      --surface: #14161A;
+      --surface-2: #1C1F26;
+      --border: #2A2E39;
       --text: #F4F5F7;
       --muted: #949BA8;
-      --accent: #FF5500;
-      --accent-2: #00E5FF;
+      --accent: #FF9F0A;
+      --accent-2: #00D2FF;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -45,6 +45,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
+      backdrop-filter: blur(12px);
     }
     .nav {
       max-width: 1040px;
@@ -54,6 +55,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
     }
     .brand {
       display: flex;
@@ -73,6 +75,7 @@
       display: grid;
       place-items: center;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+      flex-shrink: 0;
     }
     .app-icon-wrap img {
       width: 100%;
@@ -83,10 +86,15 @@
     .app-icon-fallback {
       font-family: monospace;
       font-weight: 900;
-      color: #fff;
+      color: #08090B;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.9rem;
     }
     .back-link {
-      font-size: 0.9rem;
       color: var(--muted);
       font-weight: 500;
     }
@@ -176,6 +184,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
     }
     summary::-webkit-details-marker { display: none; }
     summary::after {
@@ -183,6 +192,7 @@
       color: var(--accent);
       font-size: 1.25rem;
       font-weight: 700;
+      flex-shrink: 0;
     }
     details[open] summary::after { content: "−"; }
     details p {
@@ -207,6 +217,10 @@
       margin-bottom: 4px;
       color: var(--text);
     }
+    .callout p {
+      margin-bottom: 0;
+      font-size: 0.95rem;
+    }
 
     footer {
       border-top: 1px solid var(--border);
@@ -215,10 +229,20 @@
       color: var(--muted);
       font-size: 0.875rem;
     }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 8px;
+    }
 
     @media (max-width: 800px) {
       .layout { grid-template-columns: 1fr; gap: 32px; }
       aside { position: static; }
+    }
+    @media (max-width: 520px) {
+      .nav-right a:not(.back-link) { display: none; }
     }
   </style>
 </head>
@@ -233,7 +257,10 @@
         </div>
         <span>NOME HELP</span>
       </a>
-      <a href="/" class="back-link">&larr; Back to nome.sarimoko.com</a>
+      <div class="nav-right">
+        <a href="/privacy/" class="back-link">Privacy Policy</a>
+        <a href="/" class="back-link">&larr; Back to nome.sarimoko.com</a>
+      </div>
     </div>
   </header>
 
@@ -293,7 +320,7 @@
         <p>NOME automatically records each practice session as an individual log entry whenever the audio engine is active.</p>
         <div class="callout">
           <strong>Customize Your NOME (Gnome) Avatar</strong>
-          Earn Rhythm XP and achievements to unlock new <strong>Experience Titles</strong> as well as custom <strong>Hat and Beard colors</strong> for your NOME companion. Tap <strong>Share Profile</strong> to export a summary card of your stats, charts, and avatar.
+          <p>Earn Rhythm XP and achievements to unlock new <strong>Experience Titles</strong> as well as custom <strong>Hat and Beard colors</strong> for your NOME companion. Tap <strong>Share Profile</strong> to export a summary card of your stats, charts, and avatar.</p>
         </div>
         <details>
           <summary>What analytics are included in the Logbook?</summary>
@@ -306,25 +333,33 @@
         <p>Switch between 9 curated palettes in Settings: <strong>Stage (OLED Dark)</strong>, <strong>Studio</strong>, <strong>Synthwave</strong>, <strong>808 Classic</strong>, <strong>Tweed</strong>, <strong>Phosphor</strong>, <strong>Cute</strong>, <strong>Cloudy</strong>, and <strong>Universal</strong> (colorblind-safe Okabe-Ito palette).</p>
         <details>
           <summary>No sound on iPhone speakers?</summary>
-          <p>Check that your iPhone Silent/Ring switch (or Control Center Silent Mode) is turned off when playing through internal device speakers, or connect headphones/an audio interface.</p>
+          <p>Check that your iPhone Silent/Ring switch (or Control Center Silent Mode) is turned off when playing through internal device speakers, or connect headphones or an audio interface.</p>
+        </details>
+        <details>
+          <summary>Does NOME keep playing in the background?</summary>
+          <p>Yes. NOME uses background audio so your click track continues steadily when switching to sheet music, tabs, or locking your screen on stage.</p>
         </details>
       </section>
 
       <section class="guide-block" id="privacy">
         <h2>6. Privacy Policy &amp; Offline Guarantee</h2>
         <p><strong>NOME collects zero user data.</strong></p>
-        <p>There are no user accounts, no analytics SDKs, no third-party trackers, and no subscriptions. All presets, lesson plans, practice entries, and NOME avatar unlocks live locally on your device (and sync via your private iCloud container if enabled). Sarimoko never has access to your data.</p>
+        <p>There are no user accounts, no analytics SDKs, no third-party trackers, and no subscriptions. All presets, lesson plans, practice entries, and NOME avatar unlocks live locally on your device (and sync via your private iCloud container if enabled). Read the full <a href="/privacy/">NOME Privacy Policy</a> for details.</p>
       </section>
 
       <section class="guide-block" id="support">
         <h2>7. Contact Support</h2>
-        <p>Have a question, feature idea, or need help with NOME? Email <a href="mailto:help@sarimoko.com">help@sarimoko.com</a>.</p>
+        <p>Have a question, feature idea, or need help with NOME? Email <a href="mailto:help@sarimoko.com">help@sarimoko.com</a> or visit the <a href="https://apps.apple.com/app/id6841791867">App Store listing</a>.</p>
       </section>
     </main>
   </div>
 
   <footer>
-    Crafted by Sarimoko • <a href="/">nome.sarimoko.com</a>
+    <div>Crafted by <strong>Sarimoko</strong> • <a href="/">nome.sarimoko.com</a></div>
+    <div class="footer-links">
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="mailto:help@sarimoko.com">Support</a>
+    </div>
   </footer>
 
 </body>
