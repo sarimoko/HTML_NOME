@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOME Privacy Policy — Sarimoko</title>
+  <meta name="description" content="Privacy Policy for NOME: Metronome &amp; Polyrhythm on iOS, iPadOS, and macOS. Zero data collection, no accounts, no tracking." />
+  <link rel="icon" type="image/png" href="../assets/AppIcon.png" />
+  <link rel="apple-touch-icon" href="../assets/AppIcon.png" />
+  <style>
+    :root {
+      --bg: #08090B;
+      --surface: #14161A;
+      --surface-2: #1C1F26;
+      --border: #2A2E39;
+      --text: #F4F5F7;
+      --muted: #949BA8;
+      --accent: #FF9F0A;
+      --accent-2: #00D2FF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.88em;
+      color: var(--accent-2);
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+    }
+    .nav {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--text) !important;
+      text-decoration: none !important;
+      letter-spacing: 0.06em;
+    }
+    .app-icon-wrap {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+      flex-shrink: 0;
+    }
+    .app-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .app-icon-fallback {
+      font-family: monospace;
+      font-weight: 900;
+      color: #08090B;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.9rem;
+    }
+    .back-link {
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .back-link:hover { color: var(--text); text-decoration: none; }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+    }
+    .doc-header {
+      margin-bottom: 36px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .doc-header h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 12px 12px 0;
+      padding: 18px 20px;
+      margin-bottom: 40px;
+    }
+    .summary-card strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .summary-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    section {
+      margin-bottom: 34px;
+    }
+    section h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    section p, section li {
+      color: var(--muted);
+      font-size: 0.97rem;
+      margin-bottom: 12px;
+    }
+    section ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <a href="/" class="brand">
+        <div class="app-icon-wrap">
+          <img src="../assets/AppIcon.png" alt="NOME App Icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span class="app-icon-fallback" style="display:none;">N</span>
+        </div>
+        <span>NOME PRIVACY</span>
+      </a>
+      <div class="nav-right">
+        <a href="/help/" class="back-link">Help &amp; Guide</a>
+        <a href="/" class="back-link">&larr; Back to nome.sarimoko.com</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="doc-header">
+      <h1>Privacy Policy</h1>
+      <p class="meta">Effective Date: December 18, 2026 • App: NOME: Metronome &amp; Polyrhythm</p>
+    </div>
+
+    <div class="summary-card">
+      <strong>Short Version: NOME collects zero personal data.</strong>
+      <p>No accounts, no ads, no analytics SDKs, no third-party trackers, and no developer-owned servers storing your practice data.</p>
+    </div>
+
+    <section>
+      <h2>1. Data Collection</h2>
+      <p>NOME (developed by Travis Reames / Sarimoko) does not collect, store, sell, or share any personal information from users of the iOS, iPadOS, or macOS app.</p>
+      <ul>
+        <li>No account registration or login is required.</li>
+        <li>No analytics, telemetry, crash-reporting, or advertising SDKs are included in the app.</li>
+        <li>No location, contacts, microphone, camera, or browsing data is accessed.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. Local Storage &amp; iCloud Sync</h2>
+      <p>All app data—including your presets, custom lesson plans, practice logbook entries, BPM personal records, themes, and avatar unlocks—is stored locally on your device.</p>
+      <p>If you have iCloud enabled on your Apple device, NOME uses Apple's private CloudKit container to sync your own data across your iPhone, iPad, and Mac. This data resides inside your personal iCloud account and is not accessible to Sarimoko.</p>
+    </section>
+
+    <section>
+      <h2>3. Shared Files (.nome &amp; Reports)</h2>
+      <p>When you choose to export a <code>.nome</code> preset, lesson plan, or practice report, the file is shared directly through the system share sheet (such as AirDrop, Messages, Mail, or Files). Sharing is entirely user-initiated and does not pass through Sarimoko servers.</p>
+    </section>
+
+    <section>
+      <h2>4. Children's Privacy</h2>
+      <p>Because NOME collects no personal data, includes no ads, and contains no social networking or in-app tracking, it is safe for students and children of all ages.</p>
+    </section>
+
+    <section>
+      <h2>5. Support Emails</h2>
+      <p>If you voluntarily contact support via email at <a href="mailto:help@sarimoko.com">help@sarimoko.com</a>, your email address and message content are used solely to respond to your inquiry and are never sold or shared with third parties.</p>
+    </section>
+
+    <section>
+      <h2>6. Changes to This Policy</h2>
+      <p>If this Privacy Policy is ever updated, the revised version and effective date will be posted on this page at <a href="https://nome.sarimoko.com/privacy/">nome.sarimoko.com/privacy/</a>.</p>
+    </section>
+
+    <section>
+      <h2>7. Contact</h2>
+      <p>Questions about privacy? Email <a href="mailto:help@sarimoko.com">help@sarimoko.com</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div>Crafted by <strong>Sarimoko</strong> • <a href="/">nome.sarimoko.com</a></div>
+    <div class="footer-links">
+      <a href="/help/">Help &amp; Documentation</a>
+      <a href="mailto:help@sarimoko.com">Contact</a>
+    </div>
+  </footer>
+
+</body>
+</html>
