@@ -6,14 +6,25 @@
   <title>NOME — Pro Polyrhythm Metronome &amp; RPG Practice Logbook</title>
   <meta name="description" content="Master your pocket. Own your time. Pro audio metronome, polyrhythm workstation, and RPG practice logbook indie developed by an indie musician for pros, beginners, and kids." />
   <meta property="og:title" content="NOME — Pro Audio Precision Meets Musical Play" />
-  <meta property="og:description" content="Indie developed by an indie musician for serious pros, first-time starters, and kids. Universal Purchase across iPhone, iPad, and Mac." />
+  <meta property="og:description" content="#65 on the Mac App Store (Music). Universal Purchase across iPhone, iPad, and Mac — buy once, own forever." />
   <meta property="og:image" content="https://nome.sarimoko.com/assets/AppIcon.png" />
   <meta property="og:url" content="https://nome.sarimoko.com" />
   <meta name="theme-color" content="#08090B" />
 
+  <!-- Apple Smart App Banner (Native iOS/iPadOS install bar in Safari) -->
+  <meta name="apple-itunes-app" content="app-id=6841791867" />
+
   <!-- Favicon & Apple Touch Icon -->
   <link rel="icon" type="image/png" href="./assets/AppIcon.png" />
   <link rel="apple-touch-icon" href="./assets/AppIcon.png" />
+
+  <!-- Google Tag Manager (properly inside <head>) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PXVWK3ZF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
 
   <style>
     /* =========================================
@@ -247,7 +258,7 @@
     .nav-cta:hover { opacity: 0.9; }
 
     /* =========================================
-       HERO SECTION (ALIGNED MEASURE & RHYTHM)
+       HERO SECTION
        ========================================= */
     .hero {
       padding: 56px 0 64px;
@@ -333,7 +344,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
       width: 100%;
     }
     .store-btn {
@@ -382,6 +393,12 @@
       font-weight: 700;
     }
 
+    .android-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
     .trust-badges {
       display: flex;
       flex-wrap: wrap;
@@ -406,7 +423,6 @@
       max-width: 440px;
       margin-left: auto;
     }
-
     .mock-topbar {
       display: flex;
       justify-content: space-between;
@@ -458,7 +474,6 @@
       display: grid;
       place-items: center;
     }
-
     .gnome-aura {
       position: absolute;
       width: 56%;
@@ -473,7 +488,6 @@
       transform: scale(1.16);
       opacity: 0.28;
     }
-
     .orbital-svg {
       position: absolute;
       inset: 0;
@@ -485,7 +499,6 @@
     .ring-node {
       transition: fill 0.08s ease, stroke 0.08s ease, r 0.08s ease;
     }
-
     .gnome-hit-area {
       position: relative;
       z-index: 4;
@@ -506,33 +519,23 @@
       transform-origin: 90px 158px;
       transition: transform 0.11s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    #gnome-body-group.beat-bounce {
-      transform: translateY(-5px) scaleY(1.03) scaleX(0.98);
-    }
+    #gnome-body-group.beat-bounce { transform: translateY(-5px) scaleY(1.03) scaleX(0.98); }
     #gnome-hat-group {
       transform-origin: 90px 76px;
       transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    #gnome-hat-group.hat-nod {
-      transform: translateY(-4px) rotate(-6deg);
-    }
-    #gnome-hat-group.hat-nod-alt {
-      transform: translateY(-4px) rotate(6deg);
-    }
+    #gnome-hat-group.hat-nod { transform: translateY(-4px) rotate(-6deg); }
+    #gnome-hat-group.hat-nod-alt { transform: translateY(-4px) rotate(6deg); }
     #gnome-main-hand {
       transform-origin: 120px 106px;
       transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    #gnome-main-hand.conduct-main {
-      transform: rotate(-28deg) translateY(-2px);
-    }
+    #gnome-main-hand.conduct-main { transform: rotate(-28deg) translateY(-2px); }
     #gnome-off-hand {
       transform-origin: 60px 106px;
       transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    #gnome-off-hand.conduct-off {
-      transform: rotate(28deg) translateY(-2px);
-    }
+    #gnome-off-hand.conduct-off { transform: rotate(28deg) translateY(-2px); }
 
     .telemetry-row {
       display: flex;
@@ -562,7 +565,6 @@
       font-size: 0.8rem;
       font-weight: 800;
     }
-
     .tap-hint {
       text-align: center;
       font-size: 0.78rem;
@@ -573,7 +575,6 @@
       justify-content: center;
       gap: 6px;
     }
-
     .gnome-customizer {
       display: flex;
       flex-wrap: wrap;
@@ -650,10 +651,91 @@
     }
 
     /* =========================================
+       APP STORE SCREENSHOT GALLERY
+       ========================================= */
+    .shots-section {
+      padding: 64px 0 36px;
+    }
+    .shots-strip {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding: 8px 4px 20px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+    .shot-card {
+      flex: 0 0 auto;
+      scroll-snap-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+    .shot-card.phone { width: 240px; }
+    .shot-card.tablet { width: 380px; }
+    .shot-card.mac { width: 420px; }
+    .shot-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+      background: var(--surface-2);
+    }
+    .shot-caption {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+      font-weight: 600;
+    }
+    .shot-caption strong {
+      color: var(--text);
+      margin-right: 4px;
+    }
+
+    /* =========================================
+       SOCIAL PROOF / EARLY REVIEWS
+       ========================================= */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin: 28px auto 0;
+      max-width: 960px;
+    }
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      font-size: 0.9rem;
+    }
+    .review-stars {
+      color: var(--accent);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .review-card p {
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .review-card span {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* =========================================
        COMPACT EXCLUSIVE FEATURE ACCORDIONS
        ========================================= */
     .features-section {
-      padding: 64px 0 76px;
+      padding: 56px 0 64px;
     }
     .section-title {
       text-align: center;
@@ -684,9 +766,7 @@
       padding: 18px 22px;
       transition: border-color 0.2s ease;
     }
-    details.step-card[open] {
-      border-color: var(--accent);
-    }
+    details.step-card[open] { border-color: var(--accent); }
     details.step-card summary {
       list-style: none;
       cursor: pointer;
@@ -727,9 +807,7 @@
       transition: transform 0.2s ease;
       flex-shrink: 0;
     }
-    details.step-card[open] .step-toggle-icon {
-      transform: rotate(45deg);
-    }
+    details.step-card[open] .step-toggle-icon { transform: rotate(45deg); }
     .step-body {
       margin-top: 14px;
       padding-top: 14px;
@@ -752,6 +830,34 @@
       color: var(--accent);
       position: absolute;
       left: 0;
+    }
+
+    /* =========================================
+       BOTTOM CONVERSION CTA
+       ========================================= */
+    .bottom-cta {
+      max-width: 740px;
+      margin: 0 auto 72px;
+      padding: 36px 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      text-align: center;
+    }
+    .bottom-cta h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .bottom-cta p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 22px;
+    }
+    .bottom-cta .store-buttons {
+      justify-content: center;
+      max-width: 480px;
+      margin: 0 auto;
     }
 
     /* =========================================
@@ -844,22 +950,15 @@
       .trust-badges {
         justify-content: center;
       }
-      .app-ui-card {
-        margin: 0 auto;
-      }
+      .app-ui-card { margin: 0 auto; }
     }
     @media (max-width: 600px) {
       .nav-links a:not(.nav-cta) { display: none; }
       .store-btn { flex: 1 1 100%; }
+      .shot-card.tablet, .shot-card.mac { width: 310px; }
     }
   </style>
 </head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PXVWK3ZF"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 <body>
 
   <!-- HOLIDAY PROMO BANNER -->
@@ -878,10 +977,11 @@
         <span>NOME</span>
       </a>
       <nav class="nav-links">
+        <a href="#screenshots">Screenshots</a>
         <a href="#themes">Themes</a>
         <a href="#features">Features</a>
         <a href="/help/">Support &amp; Guide</a>
-        <a href="https://apps.apple.com/app/id6841791867" class="nav-cta">App Store</a>
+        <a href="#download" class="nav-cta">Download</a>
       </nav>
     </div>
   </header>
@@ -891,7 +991,7 @@
     <section class="container hero">
       <div class="hero-copy">
         <button type="button" class="eyebrow-btn mono" data-modal-open="indie">
-          Indie developed by an indie musician ✦
+          #65 Mac App Store (Music) • Indie Built ✦
         </button>
         <h1>Pro audio precision.<br>Playful enough for day one.</h1>
         <p class="lead">
@@ -904,9 +1004,9 @@
           <span class="sale-pill" data-sale-pill>Holiday Launch Sale • Universal Purchase</span>
         </div>
 
-        <!-- STORE DOWNLOAD BUTTONS -->
+        <!-- STORE DOWNLOAD BUTTONS (PLATFORM-SPECIFIC) -->
         <div class="store-buttons" id="download">
-          <a href="https://apps.apple.com/app/id6841791867" class="store-btn" id="ios-link">
+          <a href="https://apps.apple.com/app/id6841791867?platform=iphone" class="store-btn" id="ios-link" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.96 1.07.08 2.16-.53 2.83-1.34z"/></svg>
             <div class="store-btn-text">
               <small>Download on the</small>
@@ -914,7 +1014,7 @@
             </div>
           </a>
 
-          <a href="https://apps.apple.com/app/id6841791867" class="store-btn secondary" id="mac-link">
+          <a href="https://apps.apple.com/app/id6841791867?platform=mac" class="store-btn secondary" id="mac-link" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-6v2h2a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h2v-2H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2v9h14V7H5z"/></svg>
             <div class="store-btn-text">
               <small>Download on the</small>
@@ -922,6 +1022,8 @@
             </div>
           </a>
         </div>
+
+        <p class="android-note">Android version coming soon to Google Play.</p>
 
         <div class="trust-badges">
           <span>✓ iPhone, iPad &amp; Mac Included</span>
@@ -971,15 +1073,11 @@
               <ellipse cx="90" cy="164" rx="44" ry="7" fill="rgba(0,0,0,0.4)" />
 
               <g id="gnome-body-group">
-                <!-- Boots -->
                 <rect x="65" y="144" width="20" height="16" rx="7" fill="#2A2421" />
                 <rect x="95" y="144" width="20" height="16" rx="7" fill="#2A2421" />
-
-                <!-- Theme-Contrasting Robe / Tunic -->
                 <path d="M58 104 C58 90, 122 90, 122 104 L126 146 L54 146 Z" fill="var(--robe)" />
                 <rect x="64" y="128" width="52" height="10" rx="4" fill="var(--robe-trim)" />
 
-                <!-- Off Hand (Blue-Tipped Baton reacts to Off/Cross Beat) -->
                 <g id="gnome-off-hand">
                   <path d="M60 106 L38 92" stroke="var(--robe)" stroke-width="11" stroke-linecap="round" />
                   <circle cx="37" cy="91" r="6" fill="#D99B66" />
@@ -987,7 +1085,6 @@
                   <circle cx="22" cy="66" r="3.5" fill="var(--accent-2)" />
                 </g>
 
-                <!-- Main Hand (Wooden Baton + White Tip dances to Main Beat) -->
                 <g id="gnome-main-hand">
                   <path d="M120 106 L142 92" stroke="var(--robe)" stroke-width="11" stroke-linecap="round" />
                   <circle cx="143" cy="91" r="6" fill="#D99B66" />
@@ -995,12 +1092,9 @@
                   <circle cx="158" cy="64" r="3.8" fill="#FFFFFF" />
                 </g>
 
-                <!-- Beard -->
                 <path id="gnome-beard" d="M56 84 C52 115, 72 136, 90 138 C108 136, 128 115, 124 84 Z" fill="#F1F3F5" />
-                <!-- Nose -->
                 <circle cx="90" cy="83" r="10.5" fill="#D99B66" />
 
-                <!-- Pointy Hat (Dances on Main Beat) -->
                 <g id="gnome-hat-group">
                   <path d="M50 78 Q90 71 130 78" stroke="#08090B" stroke-width="5" fill="none" stroke-linecap="round" />
                   <path id="gnome-hat" d="M48 77 C60 71, 120 71, 132 77 L95 16 C92 10, 88 10, 85 16 Z" fill="#20B297" />
@@ -1062,7 +1156,57 @@
       </div>
     </section>
 
-    <!-- EXCLUSIVE FEATURE ACCORDIONS (ONLY ONE OPEN AT A TIME) -->
+    <!-- SCREENSHOT SHOWCASE -->
+    <section class="container shots-section" id="screenshots">
+      <div class="section-title">
+        <h2>See NOME in action</h2>
+        <p>One Universal Purchase unlocks native layouts across iPhone, iPad, and Mac.</p>
+      </div>
+
+      <div class="shots-strip">
+        <div class="shot-card phone">
+          <img src="./assets/shot-ios-main.png" alt="NOME iOS Main Metronome and Gnome" loading="lazy" onerror="this.parentElement.style.display='none';" />
+          <div class="shot-caption"><strong>iPhone:</strong> Interactive Gnome &amp; Core Click</div>
+        </div>
+        <div class="shot-card phone">
+          <img src="./assets/shot-ios-poly.png" alt="NOME iOS Polyrhythm Mixer" loading="lazy" onerror="this.parentElement.style.display='none';" />
+          <div class="shot-caption"><strong>Polyrhythms:</strong> Voice Mixer &amp; Odd Meters</div>
+        </div>
+        <div class="shot-card phone">
+          <img src="./assets/shot-ios-rpg.png" alt="NOME iOS RPG Practice Logbook" loading="lazy" onerror="this.parentElement.style.display='none';" />
+          <div class="shot-caption"><strong>Logbook:</strong> Auto-Saved Sessions &amp; BPM PRs</div>
+        </div>
+        <div class="shot-card tablet">
+          <img src="./assets/shot-ipad-lesson.png" alt="NOME iPad Lesson Plan Builder" loading="lazy" onerror="this.parentElement.style.display='none';" />
+          <div class="shot-caption"><strong>iPad:</strong> Structured Guides &amp; Lesson Plans</div>
+        </div>
+        <div class="shot-card mac">
+          <img src="./assets/shot-mac-studio.png" alt="NOME macOS Studio View" loading="lazy" onerror="this.parentElement.style.display='none';" />
+          <div class="shot-caption"><strong>Mac:</strong> Zero-Glare Desktop Studio Mode</div>
+        </div>
+      </div>
+
+      <!-- EARLY PLAYER FEEDBACK -->
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>“Finally a metronome that handles odd meters cleanly without feeling like a sterile spreadsheet.”</p>
+          <span>Early Musician Tester</span>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>“The dancing gnome actually makes staying on the beat fun for beginners and younger learners.”</p>
+          <span>First-Time Player Feedback</span>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>“Buy once for iPhone, iPad, and Mac with zero accounts or subscriptions? Instant recommend.”</p>
+          <span>Studio &amp; Teacher Beta</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXCLUSIVE FEATURE ACCORDIONS -->
     <section class="container features-section" id="features">
       <div class="section-title">
         <h2>Everything inside NOME</h2>
@@ -1070,7 +1214,6 @@
       </div>
 
       <div class="accordion-stack" id="feature-accordions">
-        <!-- 01 -->
         <details class="step-card" name="nome-features" open>
           <summary>
             <div class="step-left">
@@ -1091,7 +1234,6 @@
           </div>
         </details>
 
-        <!-- 02 -->
         <details class="step-card" name="nome-features">
           <summary>
             <div class="step-left">
@@ -1112,7 +1254,6 @@
           </div>
         </details>
 
-        <!-- 03 -->
         <details class="step-card" name="nome-features">
           <summary>
             <div class="step-left">
@@ -1133,7 +1274,6 @@
           </div>
         </details>
 
-        <!-- 04 -->
         <details class="step-card" name="nome-features">
           <summary>
             <div class="step-left">
@@ -1155,15 +1295,37 @@
         </details>
       </div>
     </section>
+
+    <!-- BOTTOM CONVERSION CTA -->
+    <div class="container">
+      <div class="bottom-cta">
+        <h2>Ready to lock in your pocket?</h2>
+        <p>One-time purchase unlocks iPhone, iPad, and Mac. No ads, no accounts, no subscriptions.</p>
+        <div class="store-buttons">
+          <a href="https://apps.apple.com/app/id6841791867?platform=iphone" class="store-btn" rel="noopener">
+            <div class="store-btn-text">
+              <small>Download on the</small>
+              <strong>App Store (iOS &amp; iPad)</strong>
+            </div>
+          </a>
+          <a href="https://apps.apple.com/app/id6841791867?platform=mac" class="store-btn secondary" rel="noopener">
+            <div class="store-btn-text">
+              <small>Download on the</small>
+              <strong>Mac App Store</strong>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
   </main>
 
   <!-- FOOTER -->
   <footer>
     <div class="container footer-inner">
-      <div>Crafted by <strong>Sarimoko</strong> • nome.sarimoko.com</div>
+      <div>Crafted by <a href="https://sarimoko.com" style="text-decoration:underline;"><strong>Sarimoko</strong></a> • nome.sarimoko.com</div>
       <div class="footer-links">
         <a href="/help/">Help &amp; Documentation</a>
-        <a href="/help/#privacy">Privacy (Zero Tracking)</a>
+        <a href="/help/#privacy">Privacy Policy (No Ads)</a>
         <a href="mailto:help@sarimoko.com">Contact</a>
       </div>
     </div>
@@ -1191,24 +1353,21 @@
       });
     });
 
-    // 2. Exclusive Accordions (Close others when one is opened)
+    // 2. Exclusive Accordions
     const accordions = document.querySelectorAll('#feature-accordions details');
     accordions.forEach(target => {
       target.addEventListener('toggle', () => {
         if (target.open) {
           accordions.forEach(other => {
-            if (other !== target && other.open) {
-              other.removeAttribute('open');
-            }
+            if (other !== target && other.open) other.removeAttribute('open');
           });
         }
       });
     });
 
-    // 3. Clean Sale / Regular Price State ($4.99 default; ?sale=off switches to $7.99)
+    // 3. Sale / Regular Price State ($4.99 default; ?sale=off switches to $7.99)
     const isSaleActive = new URLSearchParams(window.location.search).get('sale') !== 'off';
     const promoBanner = document.getElementById('promo-banner');
-
     document.querySelectorAll('[data-price-now]').forEach(el => {
       el.textContent = isSaleActive ? '$4.99' : '$7.99';
     });
@@ -1217,9 +1376,7 @@
         ? 'Holiday Launch Sale • Universal Purchase'
         : 'Universal Purchase • Pay Once, Own Forever';
     });
-    if (promoBanner) {
-      promoBanner.classList.toggle('hidden', !isSaleActive);
-    }
+    if (promoBanner) promoBanner.classList.toggle('hidden', !isSaleActive);
 
     // 4. Easter Egg Pop-Up Modal System
     const modal = document.getElementById('easter-modal');
@@ -1238,11 +1395,9 @@
         body: 'NOME only awards Rhythm XP while the audio engine is actively running. Level up from Novice to Maestro, hit BPM Personal Records, and unlock rare hat & beard colors!'
       }
     };
-
     document.querySelectorAll('[data-modal-open]').forEach(trigger => {
       trigger.addEventListener('click', () => {
-        const key = trigger.getAttribute('data-modal-open');
-        const info = easterEggs[key];
+        const info = easterEggs[trigger.getAttribute('data-modal-open')];
         if (!info) return;
         modalTag.textContent = info.tag;
         modalTitle.textContent = info.title;
@@ -1250,27 +1405,20 @@
         modal.classList.add('open');
       });
     });
-
     document.getElementById('modal-close').addEventListener('click', () => modal.classList.remove('open'));
-    modal.addEventListener('click', e => {
-      if (e.target === modal) modal.classList.remove('open');
-    });
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
 
-    // 5. Gnome Mascot Hat & Beard Color Swatches
+    // 5. Gnome Mascot Swatches
     const gnomeHat = document.getElementById('gnome-hat');
     const gnomeBeard = document.getElementById('gnome-beard');
     document.querySelectorAll('[data-hat]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        gnomeHat.setAttribute('fill', btn.getAttribute('data-hat'));
-      });
+      btn.addEventListener('click', () => gnomeHat.setAttribute('fill', btn.getAttribute('data-hat')));
     });
     document.querySelectorAll('[data-beard]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        gnomeBeard.setAttribute('fill', btn.getAttribute('data-beard'));
-      });
+      btn.addEventListener('click', () => gnomeBeard.setAttribute('fill', btn.getAttribute('data-beard')));
     });
 
-    // 6. Concentric 4:3 Orbital Visualizer + Dual-Baton Dancing Gnome + Tap Tempo
+    // 6. Concentric 4:3 Orbital Visualizer + Tap Tempo
     const outerNodes = document.querySelectorAll('.outer-node');
     const innerNodes = document.querySelectorAll('.inner-node');
     const bodyGroup = document.getElementById('gnome-body-group');
@@ -1278,7 +1426,6 @@
     const mainHand = document.getElementById('gnome-main-hand');
     const offHand = document.getElementById('gnome-off-hand');
     const gnomeAura = document.getElementById('gnome-aura');
-
     const telBar = document.getElementById('tel-bar');
     const telBeat = document.getElementById('tel-beat');
     const telCross = document.getElementById('tel-cross');
@@ -1290,7 +1437,6 @@
     let loopTimer = null;
 
     function renderTick() {
-      // Main Beat (4 beats across 12-step cycle: steps 0, 3, 6, 9)
       if (step % 3 === 0) {
         const mainIdx = (step / 3) % 4;
         if (step === 0 && mainIdx === 0) {
@@ -1298,18 +1444,15 @@
           telBar.textContent = String(barNum).padStart(3, '0');
         }
         telBeat.textContent = `${mainIdx + 1}/4`;
-
         outerNodes.forEach((node, i) => {
           const active = i === mainIdx;
           node.setAttribute('fill', active ? 'var(--accent)' : 'var(--surface)');
           node.setAttribute('r', active ? '8.5' : '6.5');
         });
-
         bodyGroup.classList.add('beat-bounce');
         mainHand.classList.add('conduct-main');
         gnomeAura.classList.add('pulse');
         hatGroup.classList.add(mainIdx % 2 === 0 ? 'hat-nod' : 'hat-nod-alt');
-
         setTimeout(() => {
           bodyGroup.classList.remove('beat-bounce');
           mainHand.classList.remove('conduct-main');
@@ -1318,21 +1461,16 @@
         }, 120);
       }
 
-      // Off / Cross Beat (3 beats across 12-step cycle: steps 0, 4, 8)
       if (step % 4 === 0) {
         const crossIdx = (step / 4) % 3;
         telCross.textContent = `${crossIdx + 1}/3`;
-
         innerNodes.forEach((node, i) => {
           const active = i === crossIdx;
           node.setAttribute('fill', active ? 'var(--accent-2)' : 'var(--surface)');
           node.setAttribute('r', active ? '7.5' : '5.5');
         });
-
         offHand.classList.add('conduct-off');
-        setTimeout(() => {
-          offHand.classList.remove('conduct-off');
-        }, 120);
+        setTimeout(() => offHand.classList.remove('conduct-off'), 120);
       }
 
       step = (step + 1) % 12;
@@ -1347,26 +1485,19 @@
     const tapTimes = [];
     const tapTarget = document.getElementById('gnome-tap-target');
     const tapHintText = document.getElementById('tap-hint-text');
-
     tapTarget.addEventListener('click', () => {
       const now = performance.now();
-      if (tapTimes.length && now - tapTimes[tapTimes.length - 1] > 2000) {
-        tapTimes.length = 0;
-      }
+      if (tapTimes.length && now - tapTimes[tapTimes.length - 1] > 2000) tapTimes.length = 0;
       tapTimes.push(now);
-
       bodyGroup.classList.add('beat-bounce');
       mainHand.classList.add('conduct-main');
       setTimeout(() => {
         bodyGroup.classList.remove('beat-bounce');
         mainHand.classList.remove('conduct-main');
       }, 100);
-
       if (tapTimes.length >= 2) {
         const intervals = [];
-        for (let i = 1; i < tapTimes.length; i++) {
-          intervals.push(tapTimes[i] - tapTimes[i - 1]);
-        }
+        for (let i = 1; i < tapTimes.length; i++) intervals.push(tapTimes[i] - tapTimes[i - 1]);
         const avgMs = intervals.reduce((a, b) => a + b, 0) / intervals.length;
         bpm = Math.min(220, Math.max(50, Math.round(60000 / avgMs)));
         mockBpmLabel.textContent = `${bpm} BPM`;
@@ -1374,15 +1505,13 @@
         startOrbitalLoop();
       }
     });
-
     startOrbitalLoop();
 
-    // 7. Platform Detection (Highlights matching App Store / Mac App Store button)
+    // 7. Platform Detection
     (function detectPlatform() {
       const ua = navigator.userAgent || navigator.vendor || window.opera;
       const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       const isMac = /Macintosh|MacIntel|MacPPC|Mac68K/.test(ua) && !isIOS;
-
       if (isIOS) {
         document.getElementById('ios-link').style.outline = '2px solid var(--accent)';
       } else if (isMac) {
