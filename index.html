@@ -660,6 +660,7 @@
       display: flex;
       gap: 20px;
       overflow-x: auto;
+      align-items: stretch;
       padding: 8px 4px 20px;
       scroll-snap-type: x mandatory;
       scrollbar-width: thin;
@@ -674,12 +675,17 @@
       padding: 12px;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       gap: 10px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
     }
-    .shot-card.phone { width: 240px; }
-    .shot-card.tablet { width: 380px; }
-    .shot-card.mac { width: 420px; }
+    .shot-card.phone { width: 230px; }
+    .shot-card.tablet { width: 320px; }
+    .shot-card.mac-wide {
+      width: 100%;
+      max-width: 820px;
+      margin: 12px auto 0;
+    }
     .shot-card img {
       width: 100%;
       height: auto;
@@ -955,7 +961,7 @@
     @media (max-width: 600px) {
       .nav-links a:not(.nav-cta) { display: none; }
       .store-btn { flex: 1 1 100%; }
-      .shot-card.tablet, .shot-card.mac { width: 310px; }
+      .shot-card.tablet { width: 280px; }
     }
   </style>
 </head>
@@ -1177,13 +1183,14 @@
           <div class="shot-caption"><strong>iPhone:</strong> Auto-Saved Logs &amp; Unlock Achievements</div>
         </div>
         <div class="shot-card tablet">
-          <img src="./assets/shot-ipad-lesson.png" alt="NOME iPad Lesson Plan Builder" loading="lazy" onerror="this.parentElement.style.display='none';" />
-          <div class="shot-caption"><strong>iPad:</strong> Sound library &amp; Voice Mixer</div>
+          <img src="./assets/shot-ipad-lesson.png" alt="NOME iPad Sound Library and Voice Mixer" loading="lazy" onerror="this.parentElement.style.display='none';" />
+          <div class="shot-caption"><strong>iPad:</strong> Sound Library &amp; Voice Mixer</div>
         </div>
-        <div class="shot-card mac">
-          <img src="./assets/shot-mac-studio.png" alt="NOME macOS Studio View" loading="lazy" onerror="this.parentElement.style.display='none';" />
-          <div class="shot-caption"><strong>MacOS:</strong> Zero-Glare &amp; Zero-Distractions</div>
-        </div>
+      </div>
+
+      <div class="shot-card mac-wide">
+        <img src="./assets/shot-mac-studio.png" alt="NOME macOS Studio View" loading="lazy" onerror="this.parentElement.style.display='none';" />
+        <div class="shot-caption"><strong>macOS:</strong> Zero-Glare &amp; Zero-Distractions</div>
       </div>
 
       <!-- EARLY PLAYER FEEDBACK -->
@@ -1200,7 +1207,7 @@
         </div>
         <div class="review-card">
           <div class="review-stars">★★★★★</div>
-          <p>“This is an amazing app for musicians of any level of experience! Easy to setup, navigate, and use.”</p>
+          <p>“This is an amazing app for musicians at any level of experience! Easy to set up, navigate and use.”</p>
           <span>rdrvhhfdtuj</span>
         </div>
       </div>
